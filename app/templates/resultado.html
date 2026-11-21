@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block contenido %}
+<h1>Gracias por compartir</h1>
+{% if res.mostrar_rutas %}
+<div class="aviso"><p>Si estás pasando por un momento difícil, estas son opciones de ayuda disponibles ahora:</p>
+<pre class="texto">{{ res.rutas_texto }}</pre></div>
+{% endif %}
+{% if res.aviso_generado and res.vista_previa %}
+<h2>Mensaje propuesto (borrador)</h2>
+<p>Este mensaje será revisado por el equipo antes de enviarse a tus personas de confianza.</p>
+<pre class="texto">{{ res.vista_previa }}</pre>
+{% endif %}
+<p><a href="/aportar">Volver</a></p>
+{% endblock %}

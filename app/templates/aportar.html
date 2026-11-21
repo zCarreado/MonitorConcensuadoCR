@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block contenido %}
+<h1>Compartir un texto</h1>
+{% if error %}<p class="error">{{ error }}</p>{% endif %}
+<form method="post" action="/aportar">
+ <input type="hidden" name="csrf" value="{{ csrf }}">
+ <label>Texto <textarea name="texto" rows="8" maxlength="5000"></textarea></label>
+ <button type="submit">Enviar</button>
+</form>
+{% if audio %}<p><a href="/audio">Prefiero enviar un audio</a></p>{% endif %}
+<h2>Personas de confianza</h2>
+<ul>{% for c in confianza %}<li>{{ c.nombre }}</li>{% else %}<li>Aún no has registrado a nadie.</li>{% endfor %}</ul>
+<form method="post" action="/confianza">
+ <input type="hidden" name="csrf" value="{{ csrf }}">
+ <label>Nombre <input type="text" name="nombre"></label>
+ <label>Contacto <input type="text" name="contacto"></label>
+ <button type="submit">Agregar</button>
+</form>
+<h2>Revocar mi consentimiento</h2>
+<form method="post" action="/revocar" onsubmit="return confirm('Se borrarán todos tus datos. ¿Continuar?')">
+ <input type="hidden" name="csrf" value="{{ csrf }}">
+ <button type="submit">Revocar y borrar mis datos</button>
+</form>
+{% endblock %}

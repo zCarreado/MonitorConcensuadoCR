@@ -1,0 +1,16 @@
+{
+  "_nota": "Reconocimiento de audio con AssemblyAI. DESACTIVADO por defecto. El audio sale del entorno controlado hacia un tercero: activarlo requiere decisión del equipo, asesoría jurídica y aval ético. Solo se revisan los pendientes de este archivo si 'habilitado' es true.",
+  "habilitado": false,
+  "proveedor": "assemblyai",
+  "region_proveedor": "[COMPLETAR: 'us' (endpoint por defecto, datos en EE. UU.) o 'eu' (datos en la Unión Europea). Decisión con asesoría jurídica por la transferencia internacional de datos]",
+  "contrato_proveedor_firmado": "[COMPLETAR: true solo cuando jurídico confirme el contrato/acuerdo de tratamiento de datos con el proveedor y la base legal de la transferencia internacional]",
+  "version_consentimiento_audio": "[COMPLETAR: identificador de la versión del consentimiento específico de audio]",
+  "duracion_max_segundos": "[COMPLETAR: duración máxima permitida de un audio, en segundos]",
+  "tamano_max_mb": 25,
+  "idioma": "es",
+  "modelos_asr": ["universal-3-5-pro", "universal-2"],
+  "espera_max_segundos": 300,
+  "intervalo_sondeo_segundos": 3,
+  "eliminar_en_proveedor": true,
+  "_nota_eliminar": "Dejar en true: el sistema borra la transcripción y el audio subido en el proveedor apenas obtiene el texto."
+}

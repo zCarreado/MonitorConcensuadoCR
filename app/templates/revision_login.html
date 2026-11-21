@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block contenido %}
+<h1>Equipo revisor</h1>
+{% if error %}<p class="error">{{ error }}</p>{% endif %}
+<form method="post" action="/revision/acceso">
+ <label>Usuario <input type="text" name="usuario"></label>
+ <label>Clave <input type="password" name="clave"></label>
+ <button type="submit">Entrar</button>
+</form>
+{% endblock %}

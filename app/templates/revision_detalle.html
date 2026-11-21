@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block contenido %}
+<h1>Aviso {{ a.id }}</h1>
+{% if not a.rutas_ok %}<p class="error">No hay rutas de atención verificadas para esta banda: no se puede aprobar.</p>{% endif %}
+<h2>Estructura mínima (lo único que recibió el redactor)</h2>
+<table>{% for k, v in a.estructura.items() %}<tr><th>{{ k }}</th><td>{{ v }}</td></tr>{% endfor %}</table>
+<h2>Mensaje propuesto ({{ a.origen_mensaje }})</h2>
+<pre class="texto">{{ a.mensaje_final }}</pre>
+{% if a.estado == 'pendiente_revision' %}
+<form method="post" action="/revision/{{ a.id }}/editar">
+ <input type="hidden" name="csrf" value="{{ csrf }}">
+ <label>Editar mensaje (conserva el marcador de rutas si aplica)
+ <textarea name="mensaje" rows="8">{{ a.mensaje }}</textarea></label>
+ <button type="submit">Guardar edición</button>
+</form>
+<form method="post" action="/revision/{{ a.id }}/aprobar" style="display:inline">
+ <input type="hidden" name="csrf" value="{{ csrf }}"><button type="submit">Aprobar y enviar</button></form>
+<form method="post" action="/revision/{{ a.id }}/rechazar" style="display:inline">
+ <input type="hidden" name="csrf" value="{{ csrf }}"><button type="submit">Rechazar</button></form>
+{% else %}<p>Estado: {{ a.estado }}</p>{% endif %}
+{% if puede_ver_texto %}
+ {% if texto %}<h2>Texto original (este acceso queda registrado)</h2><pre class="texto">{{ texto }}</pre>
+ {% else %}<form method="post" action="/revision/{{ a.id }}/ver-texto">
+ <input type="hidden" name="csrf" value="{{ csrf }}"><button type="submit">Ver texto original (queda registrado)</button></form>{% endif %}
+{% endif %}
+<p><a href="/revision">Volver a la lista</a></p>
+{% endblock %}

@@ -1,0 +1,11 @@
+{
+  "_nota": "Quién lo completa: equipo técnico + asesor clínico. Las claves que empiezan con guion bajo son comentarios.",
+  "modelo_clasificador": "[COMPLETAR: nombre de la carpeta en salidas/ del modelo elegido en la fase 2: baseline, beto o roberta]",
+  "umbral_prioritario": "[COMPLETAR: número entre 0 y 1. Tomar de salidas/<modelo>/umbrales.json tras la fase 2 y validarlo con el asesor clínico]",
+  "umbral_atencion": "[COMPLETAR: número entre 0 y 1 para avisos de atención no prioritarios, o null si no se usa esa banda]",
+  "confianza_baja_max": "[COMPLETAR: probabilidad máxima que se considera confianza 'baja' (ej. un valor entre 0 y 1)]",
+  "confianza_media_max": "[COMPLETAR: probabilidad máxima que se considera confianza 'media'; por encima es 'alta']",
+  "revision_humana_obligatoria": true,
+  "categorias_permitidas": ["general"],
+  "_nota_categorias": "La fase 2 predice solo el nivel. Si el equipo quiere categorías (desesperanza, autolesión...), hay que entrenar una segunda cabeza y ampliar esta lista."
+}

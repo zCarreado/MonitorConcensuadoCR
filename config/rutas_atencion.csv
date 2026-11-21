@@ -1,0 +1,3 @@
+id,nombre,tipo,cobertura,telefono,horario,url,aplica_a_bandas,fecha_verificacion,verificado_por,fuente_oficial
+1,[COMPLETAR: nombre del servicio],[COMPLETAR: linea_telefonica | emergencia | servicio_presencial],[COMPLETAR: nacional | ciudad | departamento],[COMPLETAR: número],[COMPLETAR: horario],[COMPLETAR: enlace oficial o vacío],prioritario;atencion,[COMPLETAR: fecha AAAA-MM-DD],[COMPLETAR: quién verificó],[COMPLETAR: dónde se verificó]
+2,[COMPLETAR: nombre del servicio],[COMPLETAR: tipo],[COMPLETAR: cobertura],[COMPLETAR: número],[COMPLETAR: horario],,prioritario,[COMPLETAR: fecha AAAA-MM-DD],[COMPLETAR: quién verificó],[COMPLETAR: dónde se verificó]

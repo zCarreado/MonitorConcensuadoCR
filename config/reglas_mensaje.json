@@ -1,0 +1,16 @@
+{
+  "_nota": "Quién lo completa: asesor clínico (psicólogo/psiquiatra). Define qué NO puede decir el modelo redactor.",
+  "longitud_min_caracteres": 60,
+  "longitud_max_caracteres": "[COMPLETAR: máximo de caracteres de un mensaje, ej. un número entre 300 y 1000]",
+  "frases_prohibidas": [
+    "[COMPLETAR: frases que el mensaje nunca debe contener, definidas con el asesor clínico. Una por entrada]"
+  ],
+  "terminos_diagnosticos_prohibidos": [
+    "[COMPLETAR: términos diagnósticos o clínicos que el mensaje no debe usar. Una por entrada]"
+  ],
+  "elementos_obligatorios": {
+    "prioritario": ["{{RUTAS}}"],
+    "atencion": []
+  },
+  "_nota_elementos": "{{RUTAS}} es el marcador donde el sistema inserta las rutas de atención verificadas. El modelo NO escribe teléfonos ni enlaces."
+}

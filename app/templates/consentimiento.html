@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block contenido %}
+<h1>Consentimiento informado</h1>
+{% if error %}<p class="error">{{ error }}</p>{% endif %}
+<pre class="texto">{{ texto }}</pre>
+<form method="post" action="/consentimiento">
+ <label><input type="checkbox" name="acepto"> He leído y acepto</label><br>
+ <button type="submit">Continuar</button>
+</form>
+{% endblock %}
