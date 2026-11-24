@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block extra_head %}{% if t.estado in ('en_cola', 'procesando') %}<meta http-equiv="refresh" content="5">{% endif %}{% endblock %}
+{% block contenido %}
+<h1>Análisis del chat</h1>
+{% if t.estado in ('en_cola', 'procesando') %}
+ <p class="aviso">Estamos analizando tus mensajes{% if t.audios_total %} y tus audios (puede tardar varios minutos){% endif %}. Esta página se actualiza sola.</p>
+ <p>Mensajes analizados: {{ t.procesados }} de {{ t.mensajes_texto }}{% if t.audios_total %} · Audios transcritos: {{ t.audios_hechos }} de {{ t.audios_total }}{% endif %}</p>
+{% elif t.estado == 'error' %}
+ <p class="error">No se pudo completar el análisis. Inténtalo de nuevo o escribe el texto directamente.</p>
+{% else %}
+ <p>Listo. Se analizaron {{ t.procesados }} mensajes tuyos{% if t.audios_hechos %} y {{ t.audios_hechos }} audios{% endif %}.</p>
+ {% if t.audios_omitidos %}<p class="aviso">{{ t.audios_omitidos }} audio(s) no se pudieron analizar (no estaban en la exportación, no se aceptó el consentimiento de audio o fallaron). Para analizarlos, exporta el chat <strong>con multimedia</strong>.</p>{% endif %}
+ {% set res = t.resultado %}
+ {% if res and res.mostrar_rutas %}
+ <div class="aviso"><p>Si estás pasando por un momento difícil, estas son opciones de ayuda disponibles ahora:</p>
+ <pre class="texto">{{ res.rutas_texto }}</pre></div>
+ {% endif %}
+ {% if res and res.vista_previa %}
+ <h2>Mensaje propuesto (borrador)</h2>
+ <p>Este mensaje será revisado por el equipo antes de enviarse a tus personas de confianza.</p>
+ <pre class="texto">{{ res.vista_previa }}</pre>
+ {% endif %}
+{% endif %}
+<p><a href="/aportar">Volver</a></p>
+{% endblock %}

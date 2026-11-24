@@ -89,7 +89,7 @@ src/redactor/afinar_lora.py  Ajuste supervisado (LoRA) del modelo redactor
 src/redactor/generar.py      Genera con el modelo, verifica, reintenta y, si falla, usa el mensaje de respaldo
 src/redactor/evaluar_redactor.py  Comprobaciones automáticas + hoja de calificación para psicólogos
 app/                         Aplicación (FastAPI + SQLite/PostgreSQL + cifrado de campos)
-tests/                       61 pruebas automáticas
+tests/                       98 pruebas automáticas
 src/audio/                   Reconocimiento de audio con AssemblyAI (opcional, desactivado por defecto)
 ```
 
@@ -119,7 +119,7 @@ Seguridad incluida: texto cifrado en la base (Fernet), códigos y claves con scr
 formularios, cabeceras de seguridad, auditoría que **no admite texto libre**, retención con purga y revocación que borra los datos.
 
 ## Qué está probado y qué no (fases 3 y 4)
-- **Probado** (`python -m unittest discover tests`, 61 pruebas): esquema mínimo, verificador, rutas, preparación de pares, respaldo del
+- **Probado** (`python -m unittest discover tests`, 98 pruebas): esquema mínimo, verificador, rutas, preparación de pares, respaldo del
   redactor, decisión, cifrado, sesiones, flujo completo (consentimiento, aporte, aviso, revisión, envío simulado, revocación,
   retención, auditoría), que el texto original no aparezca en el archivo de la base, y renderizado de todas las plantillas.
   También se probó la integración con el modelo guardado por la prueba de humo.
@@ -138,17 +138,17 @@ entra al **mismo flujo** (clasificador local, reglas, redactor, revisión humana
 
 **Importante:** es la única parte que saca datos del entorno controlado (la voz va a un proveedor externo). Por eso viene
 **desactivado** (`config/audio.json` → `habilitado: false`) y, al activarlo, exige:
-- consentimiento específico de audio, separado del general (`/audio`, `config/consentimiento_audio_v1.md`);
+- consentimiento específico de audio, separado del general: se acepta en la misma pantalla de envío (`config/consentimiento_audio_v1.md`);
 - que el equipo decida la región (`us` o `eu`) y confirme el contrato con el proveedor y la base legal (`contrato_proveedor_firmado`);
 - la clave `ASSEMBLYAI_API_KEY` en `.env`.
 
-Garantías del diseño: el audio se procesa **en memoria** (no se guarda en disco ni en la base); se valida tamaño y formato **antes** de
+Se envía **desde la misma pantalla** donde se pega el texto (`/aportar`): un cuadro de texto y, si el audio está habilitado, un campo para adjuntar el archivo (se envía texto **o** audio, no ambos). Garantías del diseño: el sistema procesa el audio **en memoria** y no lo guarda (ni en la base ni en archivos propios; el framework web puede usar un archivo temporal para subidas grandes, que se borra al cerrar la solicitud); se valida tamaño y formato **antes** de
 enviarlo; apenas se obtiene el texto se llama a `DELETE /v2/transcript/{id}`, que según la documentación del proveedor elimina la
 transcripción y el audio subido de inmediato; si ese borrado falla, queda auditado (`asr_borrado_pendiente`) para reintentarlo;
 la auditoría no guarda texto; la revocación del consentimiento también revoca el de audio.
 
 Archivos: `src/audio/asr_assemblyai.py` (cliente), `src/audio/validacion.py`, `src/audio/evaluar_wer.py` (tasa de error de palabras),
-`app/servicio.py` (`enviar_audio`), rutas `/audio` en `app/main.py`.
+`app/servicio.py` (`enviar` y `enviar_audio`), pantalla `/aportar` en `app/main.py` y `app/templates/aportar.html` (`/audio` solo redirige).
 
 Evaluación recomendada antes de usarlo: (1) WER con grabaciones consentidas y transcritas a mano, por región y acento
 (`python -m src.audio.asr_assemblyai --entrada audios/ --salida transcripciones/` y luego `python -m src.audio.evaluar_wer`);
@@ -168,3 +168,45 @@ vigente, pero conviene revisarla de nuevo al activarlo porque pueden cambiar.
 base limpia (`reiniciar` para empezar de cero) y crea la cuenta de revisor de demo. Solo funciona con `MODO_DEMO=1`.
 Luego `iniciar_app_windows.bat`. El guion paso a paso, los textos para copiar, las preguntas probables y el plan B están en
 `docs/guion_demostracion.md`.
+
+---
+
+# Análisis de chats exportados (WhatsApp y Telegram)
+
+En la pantalla de envío (`/aportar`), la sección **«Analizar un chat exportado»** acepta el archivo que genera otra aplicación:
+WhatsApp (`.txt`, o `.zip` si se exportó **con multimedia**, que incluye las notas de voz) y Telegram Desktop (`result.json` o `.zip`).
+La persona indica su nombre tal como aparece en el chat y marca el consentimiento específico.
+
+**Qué se analiza y qué no**
+- Solo los mensajes (y notas de voz) de quien sube el archivo. Los mensajes de las demás personas se **descartan al leer el archivo**: no se
+  clasifican, no se guardan y sus audios nunca se envían al proveedor de transcripción.
+- Los nombres, las fechas y los números del chat no se conservan.
+- Cada mensaje se clasifica con el modelo local y, además, bloques de 5 mensajes seguidos (la señal puede repartirse). Se genera **un solo
+  aviso por archivo**, con la misma estructura mínima y la misma revisión humana de siempre.
+- Solo se guardan, **cifrados**, los fragmentos marcados (hasta 20, los de mayor riesgo). El resto se analiza en memoria y se olvida. El archivo
+  exportado no se conserva.
+- Las notas de voz propias se transcriben con AssemblyAI solo si el audio está habilitado y la persona aceptó su consentimiento (WhatsApp usa
+  `.opus`, que AssemblyAI admite). Si no, se omiten y se informa cuántos audios no se analizaron; el texto se analiza igual.
+
+**Límites (configurables en `config/analisis.json`):** texto escrito hasta 50 000 caracteres (antes 5 000), 10 000 por mensaje de chat,
+100 MB por archivo, 50 000 mensajes propios, 50 audios por exportación. Los textos largos se clasifican **por ventanas de 120 palabras**:
+los modelos de transformers solo "ven" unos 256 tokens y, sin ventanas, el final de un texto largo no se analizaría.
+
+**Proceso en segundo plano:** como transcribir audios puede tardar minutos, el análisis corre en un hilo y la página `/trabajo/<id>` se
+actualiza sola (con avance). Si el servidor se reinicia a mitad de un análisis, ese trabajo se pierde y hay que volver a subir el archivo.
+
+**Probar con los ejemplos sintéticos:** `ejemplos/chat_whatsapp_demo.txt` y `ejemplos/chat_telegram_demo.json` (tu nombre en el chat: `Ana Demo`).
+
+**Advertencias**
+- El lector de WhatsApp es tolerante (Android e iOS, 12 y 24 h, varios formatos de fecha), pero el formato cambia con el idioma y la versión
+  de la aplicación: si un archivo no se reconoce, pásamelo (sin datos reales) para ajustarlo.
+- El sistema **no puede verificar** que quien sube el archivo sea la dueña del nombre que indica. Hace falta la declaración de consentimiento
+  y la revisión jurídica (ver `docs/COMPLETAR.md`, sección 5).
+- Para subidas grandes, el framework web (Starlette) puede guardar el archivo en un archivo temporal del servidor mientras dura la
+  solicitud; el código lo cierra y lo borra al terminar, pero conviene alojarlo en un disco cifrado y limitar el tamaño también en el proxy.
+- El clasificador se entrenó con textos, no con conversaciones; hay que evaluarlo con chats reales anotados antes de confiar en él.
+
+**Probado:** lectores (Android, iOS, Telegram, .zip, protecciones contra zips maliciosos), el servicio completo con proveedor simulado (solo
+mensajes propios, solo se guardan los fragmentos marcados y cifrados, el audio ajeno nunca sale, revocación a mitad del análisis,
+ejecución en segundo plano, auditoría sin texto ni nombres) y las plantillas. Dos pruebas de mutación confirman que las pruebas fallan si el
+código analizara mensajes o audios de otras personas. **No probado:** las rutas `/chat` y `/trabajo` de FastAPI y la API real de AssemblyAI.

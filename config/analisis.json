@@ -1,0 +1,19 @@
+{
+  "_nota": "Límites del análisis de textos largos y de chats exportados (WhatsApp, Telegram). Los números pueden ajustarse; los pendientes los define el equipo.",
+  "chat_habilitado": true,
+  "version_consentimiento_chat": "[COMPLETAR: identificador de la versión del consentimiento para analizar chats exportados]",
+  "max_caracteres_texto": 50000,
+  "max_caracteres_por_mensaje": 10000,
+  "max_mensajes_exportacion": 50000,
+  "max_tamano_exportacion_mb": 100,
+  "max_descomprimido_mb": 500,
+  "max_archivos_zip": 5000,
+  "max_audios_por_exportacion": 50,
+  "bloque_mensajes": 5,
+  "minimo_marcados_prioritario": 1,
+  "_nota_minimo": "Cuántos fragmentos (mensajes o bloques) deben superar el umbral para generar un aviso prioritario. 1 es lo más sensible; subirlo reduce falsos positivos pero puede perder casos. Decisión del asesor clínico.",
+  "max_unidades_guardadas": 20,
+  "_nota_guardadas": "Solo se guardan (cifrados) los fragmentos marcados, hasta este número, ordenados por riesgo. Los demás mensajes se analizan en memoria y no se guardan.",
+  "ventana_palabras": 120,
+  "max_ventanas_por_texto": 400
+}

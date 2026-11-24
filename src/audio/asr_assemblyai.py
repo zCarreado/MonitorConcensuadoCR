@@ -8,7 +8,7 @@ Flujo (API REST v2, verificado en la documentación de AssemblyAI):
 
 PRIVACIDAD: este es el ÚNICO componente que envía datos fuera del entorno controlado. Por eso:
   - se usa solo si config/audio.json -> habilitado = true y la persona dio un consentimiento específico;
-  - el audio se procesa en memoria (nunca se escribe en disco ni en la base de datos);
+  - el sistema procesa el audio en memoria y no lo guarda (ni en la base ni en archivos propios);
   - la transcripción y el audio se eliminan en el proveedor apenas se obtiene el texto;
   - la clave de API nunca se escribe en mensajes de error ni en registros.
 Si falla la carga (paso 1) o la creación (paso 2), no hay id para borrar: el audio subido queda en el proveedor

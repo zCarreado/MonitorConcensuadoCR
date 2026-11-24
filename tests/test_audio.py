@@ -262,14 +262,70 @@ class TestConfigAudio(unittest.TestCase):
 
     def test_plantillas(self):
         env = crear_entorno()
-        h = env.get_template("audio.html").render(demo=False, csrf="c", max_mb=25, error="e")
+        base = dict(demo=False, csrf="c", confianza=[], max_mb=25, texto_consentimiento_audio="<b>t</b>")
+        h = env.get_template("aportar.html").render(audio=True, audio_consentido=False, **base)
         self.assertIn('enctype="multipart/form-data"', h)
-        h = env.get_template("consentimiento_audio.html").render(demo=False, csrf="c", texto="<b>t</b>", error="e")
-        self.assertIn("&lt;b&gt;", h)
-        h = env.get_template("aportar.html").render(demo=False, csrf="c", confianza=[], audio=True)
-        self.assertIn('href="/audio"', h)
-        h = env.get_template("aportar.html").render(demo=False, csrf="c", confianza=[], audio=False)
-        self.assertNotIn('href="/audio"', h)
+        self.assertIn('name="archivo"', h)
+        self.assertIn('name="acepto_audio"', h)                              # consentimiento en la misma pantalla
+        self.assertIn("&lt;b&gt;", h)                                        # autoescape
+        h = env.get_template("aportar.html").render(audio=True, audio_consentido=True, **base)
+        self.assertIn('name="archivo"', h)
+        self.assertNotIn('name="acepto_audio"', h)                           # ya consintió
+        h = env.get_template("aportar.html").render(audio=False, audio_consentido=False, **base)
+        self.assertNotIn('name="archivo"', h)                                # audio deshabilitado: solo texto
+        self.assertIn('name="texto"', h)
+
+
+class TestPantallaUnica(TestServicioAudio):
+    """sv.enviar: el punto de entrada de la pantalla donde se envía el texto o el audio."""
+
+    def test_solo_texto_no_toca_al_proveedor(self):
+        sv = self.armar_audio()
+        pid = self._persona(sv, con_audio=False)
+        r = sv.enviar(pid, texto=TEXTO_ALTO)
+        self.assertTrue(r["aviso_generado"])
+        self.assertEqual(self.fake.llamadas, [])
+
+    def test_texto_y_audio_a_la_vez_se_rechaza(self):
+        sv = self.armar_audio()
+        pid = self._persona(sv)
+        with self.assertRaises(ErrorServicio):
+            sv.enviar(pid, texto="hola", audio=AUDIO_UNICO)
+        self.assertEqual(self.fake.llamadas, [])
+
+    def test_vacio_se_rechaza(self):
+        sv = self.armar_audio()
+        pid = self._persona(sv)
+        for kw in [{}, {"texto": "   "}, {"audio": b""}]:
+            with self.assertRaises(ErrorServicio):
+                sv.enviar(pid, **kw)
+
+    def test_audio_sin_aceptar_el_consentimiento(self):
+        sv = self.armar_audio()
+        pid = self._persona(sv, con_audio=False)
+        with self.assertRaises(SinConsentimientoAudio):
+            sv.enviar(pid, audio=AUDIO_UNICO)
+        self.assertEqual(self.fake.llamadas, [])
+        self.assertFalse(sv.consentimiento_audio_activo(pid))
+
+    def test_aceptar_en_la_misma_pantalla_y_enviar(self):
+        sv = self.armar_audio()
+        pid = self._persona(sv, con_audio=False)
+        r = sv.enviar(pid, audio=AUDIO_UNICO, acepto_audio=True)
+        self.assertEqual(r["origen"], "audio")
+        self.assertTrue(r["aviso_generado"])
+        self.assertTrue(sv.consentimiento_audio_activo(pid))
+        sv.enviar(pid, audio=AUDIO_UNICO)                                     # la segunda vez ya no pide aceptar
+        with sv.db.tx() as t:
+            self.assertEqual(t.uno("SELECT COUNT(*) AS n FROM consentimientos_audio")["n"], 1)
+
+    def test_audio_deshabilitado(self):
+        sv = self.armar_audio(habilitado=False)
+        pid = self._persona(sv, con_audio=False)
+        with self.assertRaises(ErrorServicio):
+            sv.enviar(pid, audio=AUDIO_UNICO, acepto_audio=True)
+        with sv.db.tx() as t:
+            self.assertEqual(t.uno("SELECT COUNT(*) AS n FROM consentimientos_audio")["n"], 0)
 
 
 if __name__ == "__main__":

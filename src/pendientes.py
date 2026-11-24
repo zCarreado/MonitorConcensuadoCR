@@ -7,6 +7,7 @@ from src import config as C
 
 MARCA = C.MARCA_PENDIENTE
 ARCHIVOS_AUDIO = {"audio.json", "consentimiento_audio_v1.md"}
+ARCHIVOS_CHAT = {"analisis.json", "consentimiento_chat_v1.md"}
 
 
 class PendienteError(RuntimeError):
@@ -59,8 +60,11 @@ def escanear_proyecto(root=C.ROOT) -> dict:
     """{archivo relativo: [(dónde, descripción), ...]} para todo lo que está en config/."""
     res = {}
     audio_activo = cargar_json(Path(root, "config", "audio.json")).get("habilitado") is True
+    chat_activo = cargar_json(Path(root, "config", "analisis.json")).get("chat_habilitado", True) is True
     for f in sorted(Path(root, "config").glob("*")):
         if not audio_activo and f.name in ARCHIVOS_AUDIO:      # solo se exigen si el audio está habilitado
+            continue
+        if not chat_activo and f.name in ARCHIVOS_CHAT:
             continue
         if f.suffix == ".json":
             p = pendientes_en(cargar_json(f))

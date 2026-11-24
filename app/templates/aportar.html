@@ -1,13 +1,47 @@
 {% extends "base.html" %}
 {% block contenido %}
-<h1>Compartir un texto</h1>
+<h1>Compartir un texto{% if audio %} o un audio{% endif %}</h1>
 {% if error %}<p class="error">{{ error }}</p>{% endif %}
-<form method="post" action="/aportar">
+<form method="post" action="/aportar" enctype="multipart/form-data">
  <input type="hidden" name="csrf" value="{{ csrf }}">
- <label>Texto <textarea name="texto" rows="8" maxlength="5000"></textarea></label>
+ <label>Escribe o pega un texto <textarea name="texto" rows="8" maxlength="{{ max_chars or 50000 }}"></textarea></label>
+ {% if audio %}
+ <p><strong>o</strong> adjunta un audio, que se convierte en texto:</p>
+ <label>Archivo de audio (máx. {{ max_mb }} MB; wav, mp3, ogg, flac, m4a o webm)
+  <input type="file" name="archivo" accept="audio/*"></label>
+ {% if not audio_consentido %}
+ <div class="aviso">
+  <p>Para enviar audio debes aceptar un consentimiento específico: el audio se envía a un proveedor externo para convertirlo en texto. Es opcional; siempre puedes escribir el texto.</p>
+  <details><summary>Leer el consentimiento de audio</summary><pre class="texto">{{ texto_consentimiento_audio }}</pre></details>
+  <label><input type="checkbox" name="acepto_audio"> He leído y acepto enviar audio</label>
+ </div>
+ {% endif %}
+ {% endif %}
+ <p>Cada vez envía <em>solo texto o solo audio</em>.</p>
  <button type="submit">Enviar</button>
 </form>
-{% if audio %}<p><a href="/audio">Prefiero enviar un audio</a></p>{% endif %}
+{% if chat %}
+<h2>Analizar un chat exportado</h2>
+<p>Sube el archivo que exporta WhatsApp (<code>.txt</code> o <code>.zip</code> con multimedia) o Telegram (<code>result.json</code> o <code>.zip</code>).
+Solo se analizan <strong>tus</strong> mensajes{% if audio %} y tus notas de voz{% endif %}: los de las demás personas se descartan sin guardarse.</p>
+<form method="post" action="/chat" enctype="multipart/form-data">
+ <input type="hidden" name="csrf" value="{{ csrf }}">
+ <label>Archivo del chat (máx. {{ max_mb_chat }} MB) <input type="file" name="archivo_chat" accept=".txt,.zip,.json" required></label>
+ <label>Tu nombre tal como aparece en el chat <input type="text" name="mi_nombre" maxlength="80" required></label>
+ {% if not chat_consentido %}
+ <div class="aviso">
+  <details><summary>Leer el consentimiento para analizar chats</summary><pre class="texto">{{ texto_consentimiento_chat }}</pre></details>
+  <label><input type="checkbox" name="acepto_chat"> Declaro que este chat es mío y acepto que se analicen solo mis mensajes</label>
+ </div>
+ {% endif %}
+ {% if audio and not audio_consentido %}
+ <div class="aviso">
+  <label><input type="checkbox" name="acepto_audio"> También acepto enviar mis notas de voz a un proveedor externo para transcribirlas (consentimiento de audio de arriba)</label>
+ </div>
+ {% endif %}
+ <button type="submit">Analizar chat</button>
+</form>
+{% endif %}
 <h2>Personas de confianza</h2>
 <ul>{% for c in confianza %}<li>{{ c.nombre }}</li>{% else %}<li>Aún no has registrado a nadie.</li>{% endfor %}</ul>
 <form method="post" action="/confianza">

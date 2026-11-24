@@ -47,6 +47,29 @@ class ClasificadorLocal:
         with self._torch.no_grad():
             return self._hf(**enc).logits[0].numpy()
 
+    def clasificar_largo(self, texto: str, ventana: int = 120, max_ventanas: int = 400) -> dict:
+        """Clasifica un texto largo por ventanas de `ventana` palabras (con solapamiento del 20 %) y devuelve el resultado
+        de la ventana de mayor riesgo; p_algo es el máximo entre ventanas. Los modelos de transformers solo ven ~256
+        tokens, así que sin esto un texto largo se analizaría únicamente en su comienzo."""
+        palabras = texto.split()
+        if len(palabras) <= ventana:
+            r = self.clasificar(texto)
+            r["ventanas"] = 1
+            return r
+        paso = max(1, int(ventana * 0.8))
+        mejor, max_algo, n = None, 0.0, 0
+        for ini in range(0, len(palabras), paso):
+            r = self.clasificar(" ".join(palabras[ini:ini + ventana]))
+            n += 1
+            max_algo = max(max_algo, r["p_algo"])
+            if mejor is None or r["p_alto"] > mejor["p_alto"]:
+                mejor = r
+            if n >= max_ventanas or ini + ventana >= len(palabras):
+                break
+        mejor = dict(mejor)
+        mejor["p_algo"], mejor["ventanas"] = max_algo, n
+        return mejor
+
     def clasificar(self, texto: str) -> dict:
         p = softmax(self._logits(texto) / self.T)
         alto = [i for i, k in enumerate(C.CLASES) if k >= C.NIVEL_ALTO_MIN]

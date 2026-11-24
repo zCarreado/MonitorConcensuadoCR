@@ -60,7 +60,9 @@ def main():
 2. Cuenta del equipo revisor (solo demo):  usuario = {USUARIO_DEMO}   clave = {CLAVE_DEMO}
 3. Texto SIN aviso:  ruido_001 ruido_002 ruido_003 ruido_004
    Texto CON aviso:  ruido_001 senal_3_1 senal_3_2 senal_3_0 ruido_020
-4. El modelo es de juguete: frases reales NO dispararán avisos. Es lo esperado.
+4. Chat de ejemplo para la sección «Analizar un chat exportado»:  ejemplos/chat_whatsapp_demo.txt
+   (tu nombre en el chat: Ana Demo; también hay uno de Telegram: ejemplos/chat_telegram_demo.json)
+   El modelo es de juguete: frases reales NO dispararán avisos. Es lo esperado.
 5. Guion completo en docs/guion_demostracion.md
 ====================================================""")
 

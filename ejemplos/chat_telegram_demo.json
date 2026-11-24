@@ -1,0 +1,6 @@
+{"name": "Chat de demostración", "type": "personal_chat", "id": 1, "messages": [
+ {"id": 1, "type": "message", "date": "2024-03-12T14:31:00", "from": "Ana Demo", "from_id": "user1", "text": "ruido_001 ruido_002"},
+ {"id": 2, "type": "message", "date": "2024-03-12T14:32:00", "from": "Luis Demo", "from_id": "user2", "text": "ruido_010"},
+ {"id": 3, "type": "message", "date": "2024-03-12T14:33:00", "from": "Ana Demo", "from_id": "user1",
+  "text": [{"type": "bold", "text": "ruido_006"}, " senal_3_1 senal_3_2 senal_3_0 ruido_020"]}
+]}

@@ -1,0 +1,8 @@
+12/3/24, 14:30 - Los mensajes y las llamadas están cifrados de extremo a extremo. Solo las personas en este chat pueden leerlos, enviarlos y escucharlos. Más información
+12/3/24, 14:31 - Ana Demo: ruido_001 ruido_002 ruido_003
+12/3/24, 14:32 - Luis Demo: ruido_010 ruido_011
+12/3/24, 14:33 - Ana Demo: ruido_004 mensaje de varias líneas
+segunda línea del mismo mensaje ruido_005
+12/3/24, 14:34 - Luis Demo: <Multimedia omitido>
+12/3/24, 14:35 - Ana Demo: ruido_006 senal_3_1 senal_3_2 senal_3_0 ruido_020
+12/3/24, 14:36 - Luis Demo: ruido_012

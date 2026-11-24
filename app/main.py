@@ -5,9 +5,11 @@ NOTA: este archivo NO se ejecutó donde se preparó (no había FastAPI instalado
 """
 import secrets
 
-from fastapi import FastAPI, File, Form, Request, UploadFile
+from fastapi import FastAPI, Form, Request
 from fastapi.responses import HTMLResponse, RedirectResponse
 from fastapi.templating import Jinja2Templates
+from starlette.concurrency import run_in_threadpool
+from starlette.datastructures import UploadFile
 
 from app.ajustes import Ajustes
 from app.fabrica import construir_servicio
@@ -58,8 +60,16 @@ def csrf_ok(s, token):
 
 
 def render_aportar(request, s, status=200, error=None):
+    audio, chat = sv.audio_habilitado(), sv.chat_habilitado()
     return render(request, "aportar.html", status=status, csrf=csrf_de(s), error=error,
-                  confianza=sv.listar_personas_confianza(s["id"]), audio=sv.audio_habilitado())
+                  confianza=sv.listar_personas_confianza(s["id"]), audio=audio,
+                  audio_consentido=audio and sv.consentimiento_audio_activo(s["id"]),
+                  texto_consentimiento_audio=aj.texto_consentimiento_audio,
+                  max_mb=int(sv.max_bytes_audio() // (1024 * 1024)),
+                  max_chars=int(aj.n("max_caracteres_texto")),
+                  chat=chat, chat_consentido=chat and sv.consentimiento_chat_activo(s["id"]),
+                  texto_consentimiento_chat=aj.texto_consentimiento_chat,
+                  max_mb_chat=int(sv.max_bytes_exportacion() // (1024 * 1024)))
 
 
 @app.get("/salud")
@@ -111,17 +121,75 @@ def aportar(request: Request):
 
 
 @app.post("/aportar", response_class=HTMLResponse)
-def aportar_post(request: Request, texto: str = Form(""), csrf: str = Form("")):
+async def aportar_post(request: Request):
+    """Pantalla única de envío: texto escrito O archivo de audio (multipart)."""
     s = sesion(request, "persona")
     if not s:
         return RedirectResponse("/acceso", status_code=303)
-    if not csrf_ok(s, csrf):
-        return render(request, "error.html", status=400, mensaje="Solicitud no válida. Vuelve a intentarlo.")
+    limite = sv.max_bytes_audio() + 1024 * 1024               # audio + resto del formulario
     try:
-        res = sv.enviar_aporte(s["id"], texto)
-    except ErrorServicio as e:
-        return render_aportar(request, s, 400, str(e))
-    return render(request, "resultado.html", res=res)
+        if int(request.headers.get("content-length", "0")) > limite:
+            return render_aportar(request, s, 413, "El archivo supera el tamaño máximo permitido.")
+    except ValueError:
+        pass                                                   # en producción, limitar también en el proxy inverso
+    form = await request.form()
+    try:
+        if not csrf_ok(s, str(form.get("csrf", ""))):
+            return render(request, "error.html", status=400, mensaje="Solicitud no válida. Vuelve a intentarlo.")
+        texto = str(form.get("texto", "") or "")
+        archivo = form.get("archivo")
+        datos = b""
+        if isinstance(archivo, UploadFile) and archivo.filename:
+            datos = await archivo.read(sv.max_bytes_audio() + 1)   # tope de lectura
+        try:
+            # el sondeo del proveedor puede tardar: se ejecuta en un hilo para no bloquear el servidor
+            res = await run_in_threadpool(sv.enviar, s["id"], texto, datos, form.get("acepto_audio") == "on")
+        except ErrorServicio as e:
+            return render_aportar(request, s, 400, str(e))
+        return render(request, "resultado.html", res=res)
+    finally:
+        await form.close()          # cierra y borra los archivos temporales que el framework haya creado
+
+
+@app.post("/chat", response_class=HTMLResponse)
+async def chat_post(request: Request):
+    """Análisis de un chat exportado (WhatsApp .txt/.zip, Telegram result.json/.zip). Corre en segundo plano."""
+    s = sesion(request, "persona")
+    if not s:
+        return RedirectResponse("/acceso", status_code=303)
+    tope = sv.max_bytes_exportacion()
+    try:
+        if int(request.headers.get("content-length", "0")) > tope + 1024 * 1024:
+            return render_aportar(request, s, 413, "El archivo supera el tamaño máximo permitido.")
+    except ValueError:
+        pass                                                   # en producción, limitar también en el proxy inverso
+    form = await request.form()
+    try:
+        if not csrf_ok(s, str(form.get("csrf", ""))):
+            return render(request, "error.html", status=400, mensaje="Solicitud no válida. Vuelve a intentarlo.")
+        archivo = form.get("archivo_chat")
+        datos = b""
+        if isinstance(archivo, UploadFile) and archivo.filename:
+            datos = await archivo.read(tope + 1)               # tope de lectura
+        try:
+            tid = await run_in_threadpool(sv.iniciar_analisis_chat, s["id"], datos, str(form.get("mi_nombre", "")),
+                                          form.get("acepto_chat") == "on", form.get("acepto_audio") == "on")
+        except ErrorServicio as e:
+            return render_aportar(request, s, 400, str(e))
+        return RedirectResponse(f"/trabajo/{tid}", status_code=303)
+    finally:
+        await form.close()          # cierra y borra los archivos temporales que el framework haya creado
+
+
+@app.get("/trabajo/{trabajo_id}", response_class=HTMLResponse)
+def trabajo(request: Request, trabajo_id: int):
+    s = sesion(request, "persona")
+    if not s:
+        return RedirectResponse("/acceso", status_code=303)
+    tr = sv.obtener_trabajo(s["id"], trabajo_id)
+    if not tr:
+        return render(request, "error.html", status=404, mensaje="No encontré ese análisis.")
+    return render(request, "trabajo.html", t=tr)
 
 
 @app.post("/confianza", response_class=HTMLResponse)
@@ -151,49 +219,10 @@ def revocar(request: Request, csrf: str = Form("")):
     return resp
 
 
-# ---------------------------------------------------------------- audio (opcional; AssemblyAI)
-@app.get("/audio", response_class=HTMLResponse)
-def audio_get(request: Request):
-    s = sesion(request, "persona")
-    if not s:
-        return RedirectResponse("/acceso", status_code=303)
-    if not sv.audio_habilitado():
-        return render(request, "error.html", status=404, mensaje="El reconocimiento de audio no está habilitado.")
-    if not sv.consentimiento_audio_activo(s["id"]):
-        return render(request, "consentimiento_audio.html", csrf=csrf_de(s), texto=aj.texto_consentimiento_audio)
-    return render(request, "audio.html", csrf=csrf_de(s), max_mb=int(sv.max_bytes_audio() // (1024 * 1024)))
-
-
-@app.post("/audio/consentimiento", response_class=HTMLResponse)
-def audio_consentimiento(request: Request, acepto: str = Form(""), csrf: str = Form("")):
-    s = sesion(request, "persona")
-    if not s:
-        return RedirectResponse("/acceso", status_code=303)
-    if not csrf_ok(s, csrf):
-        return render(request, "error.html", status=400, mensaje="Solicitud no válida.")
-    if not sv.audio_habilitado():
-        return render(request, "error.html", status=404, mensaje="El reconocimiento de audio no está habilitado.")
-    if acepto != "on":
-        return render(request, "consentimiento_audio.html", status=400, csrf=csrf_de(s),
-                      texto=aj.texto_consentimiento_audio, error="Debes aceptar para enviar audio.")
-    sv.aceptar_consentimiento_audio(s["id"], str(aj.a("version_consentimiento_audio")))
-    return RedirectResponse("/audio", status_code=303)
-
-
-@app.post("/audio", response_class=HTMLResponse)
-def audio_post(request: Request, archivo: UploadFile = File(...), csrf: str = Form("")):
-    s = sesion(request, "persona")
-    if not s:
-        return RedirectResponse("/acceso", status_code=303)
-    if not csrf_ok(s, csrf):
-        return render(request, "error.html", status=400, mensaje="Solicitud no válida.")
-    datos = archivo.file.read(sv.max_bytes_audio() + 1)        # tope de lectura: no se acepta más del máximo
-    try:
-        res = sv.enviar_audio(s["id"], datos)
-    except ErrorServicio as e:
-        return render(request, "audio.html", status=400, csrf=csrf_de(s), error=str(e),
-                      max_mb=int(sv.max_bytes_audio() // (1024 * 1024)))
-    return render(request, "resultado.html", res=res)
+# ---------------------------------------------------------------- audio: ahora se envía desde /aportar
+@app.get("/audio")
+def audio_redirigir():
+    return RedirectResponse("/aportar", status_code=303)
 
 
 # ---------------------------------------------------------------- equipo revisor

@@ -241,7 +241,7 @@ class TestFlujo(Base):
         with self.assertRaises(ErrorServicio):
             sv.enviar_aporte(pid, "   ")
         with self.assertRaises(ErrorServicio):
-            sv.enviar_aporte(pid, "x" * 6000)
+            sv.enviar_aporte(pid, "x" * 60000)
         for i in range(3):
             sv.agregar_persona_confianza(pid, f"P{i}", f"c{i}@x.test")
         with self.assertRaises(ErrorServicio):

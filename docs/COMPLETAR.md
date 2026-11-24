@@ -40,7 +40,21 @@ de juguete (y lo avisa en pantalla) para poder probar el flujo, pero **nunca deb
 `DATABASE_URL` de PostgreSQL, y los datos del canal de envío (SMTP u otro proveedor).
 **Haz copia de `CLAVE_CIFRADO` en un lugar seguro y separado**: sin ella los datos cifrados no se pueden recuperar.
 
-## 5. Audio con AssemblyAI (OPCIONAL; viene desactivado)
+## 5. Chats exportados (WhatsApp, Telegram)
+Se activa por defecto (`config/analisis.json` → `chat_habilitado`). **El archivo exportado contiene mensajes de otras personas**
+(datos personales de terceros que no consintieron). El diseño los descarta al leer el archivo: no se clasifican, no se guardan y sus
+notas de voz nunca se envían a ningún tercero; solo se analiza lo que escribió quien sube el archivo. Pero el sistema **no puede
+verificar** que esa persona sea realmente la dueña del nombre que indica, por eso hace falta una declaración expresa y revisión jurídica.
+| Qué | Dónde | Quién |
+|---|---|---|
+| Texto del consentimiento para analizar chats (incluye la declaración «este chat es mío» y qué pasa con los mensajes de terceros) y su versión | `config/consentimiento_chat_v1.md`, `config/analisis.json` → `version_consentimiento_chat` | Jurídico + ética |
+| Base legal para tratar, aunque sea de forma transitoria en memoria, los mensajes de terceros contenidos en el archivo | — | Jurídico |
+| Cuántos fragmentos marcados se exigen para un aviso prioritario (`minimo_marcados_prioritario`, por defecto 1: lo más sensible) | `config/analisis.json` | Clínico |
+| Límites: tamaño del archivo (100 MB), mensajes (50 000), audios por exportación (50), caracteres por texto (50 000) y por mensaje (10 000) | `config/analisis.json` | Equipo |
+| Cómo se atiende a quien sube un chat cuyo análisis tarda (audios) | — | Equipo |
+| Anotar chats reales (mensajes cortos, jerga, ironía) para evaluar el clasificador: está entrenado con textos, no con conversaciones | `datos/dataset.csv` (`fuente = chat`) | Anotadores + clínico |
+
+## 6. Audio con AssemblyAI (OPCIONAL; viene desactivado)
 Solo se revisa si en `config/audio.json` se pone `"habilitado": true`. **Es la única parte del sistema que envía datos
 (la voz) a un tercero fuera del entorno controlado**, así que requiere decisión expresa del equipo.
 | Qué | Dónde | Quién |
@@ -54,10 +68,10 @@ Solo se revisa si en `config/audio.json` se pone `"habilitado": true`. **Es la �
 | Medir el WER con grabaciones consentidas y transcritas por una persona, por región y acento | `python -m src.audio.evaluar_wer` | Técnico |
 | Anotar también transcripciones de audio (`fuente = audio_asr`) para evaluar el clasificador sobre voz transcrita | `datos/dataset.csv` | Anotadores + clínico |
 
-## 6. Cuentas del equipo revisor
+## 7. Cuentas del equipo revisor
 `python -m app.crear_revisor <usuario>` (clave de al menos 12 caracteres). Define quién tendrá cuenta y con qué protocolo.
 
-## 7. Decisiones que no son de código (pero el código las necesita)
+## 8. Decisiones que no son de código (pero el código las necesita)
 - Qué pasa cuando hay un aviso prioritario y la persona no registró a nadie de confianza (`protocolo_sin_destinatario`).
 - Quién atiende la cola de avisos, en qué horarios y en cuánto tiempo (el sistema no es un servicio de emergencias).
 - Cómo y quién responde a una persona que escribe algo de riesgo cuando nadie del equipo está disponible.

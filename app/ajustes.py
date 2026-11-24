@@ -22,6 +22,12 @@ DEMO_DEFAULTS = {
 }
 DEMO_AUDIO = {"region_proveedor": "us", "contrato_proveedor_firmado": True, "version_consentimiento_audio": "demo",
               "duracion_max_segundos": 120}
+DEFAULTS_ANALISIS = {
+    "chat_habilitado": True, "version_consentimiento_chat": "demo", "max_caracteres_texto": 50000,
+    "max_caracteres_por_mensaje": 10000, "max_mensajes_exportacion": 50000, "max_tamano_exportacion_mb": 100,
+    "max_descomprimido_mb": 500, "max_archivos_zip": 5000, "max_audios_por_exportacion": 50, "bloque_mensajes": 5,
+    "minimo_marcados_prioritario": 1, "max_unidades_guardadas": 20, "ventana_palabras": 120, "max_ventanas_por_texto": 400,
+}
 CLAVES_OBLIGATORIAS_PRODUCCION = ["CLAVE_CIFRADO", "CLAVE_SESION", "DATABASE_URL"]
 
 
@@ -44,6 +50,8 @@ class Ajustes:
         self.decision = cargar_json(d / "reglas_decision.json")
         self.politicas = cargar_json(d / "politicas.json")
         self.texto_consentimiento = (d / "consentimiento_v1.md").read_text(encoding="utf-8")
+        self.analisis = cargar_json(d / "analisis.json")
+        self.texto_consentimiento_chat = (d / "consentimiento_chat_v1.md").read_text(encoding="utf-8")
         self.audio = cargar_json(d / "audio.json")
         self.texto_consentimiento_audio = (d / "consentimiento_audio_v1.md").read_text(encoding="utf-8")
         self.api_key_asr = os.environ.get("ASSEMBLYAI_API_KEY", "")
@@ -80,6 +88,19 @@ class Ajustes:
     def audio_habilitado(self) -> bool:
         return self.audio.get("habilitado") is True
 
+    @property
+    def chat_habilitado(self) -> bool:
+        return self.analisis.get("chat_habilitado", True) is True
+
+    def n(self, clave):
+        """Parámetro de análisis (límites, ventanas...) con valor por defecto si falta en config/analisis.json."""
+        v = self.analisis.get(clave, DEFAULTS_ANALISIS[clave])
+        if es_pendiente(v):
+            if not self.demo:
+                raise PendienteError(f"config/analisis.json: falta '{clave}'")
+            return DEFAULTS_ANALISIS[clave]
+        return v
+
     def a(self, clave):
         v = self.audio[clave]
         if es_pendiente(v):
@@ -97,6 +118,10 @@ class Ajustes:
         faltan += [f"config/politicas.json: {r}" for r, _ in pendientes_en(self.politicas)]
         if es_pendiente(self.texto_consentimiento) or "[COMPLETAR" in self.texto_consentimiento:
             faltan.append("config/consentimiento_v1.md: texto del consentimiento")
+        if self.chat_habilitado:
+            faltan += [f"config/analisis.json: {r}" for r, _ in pendientes_en(self.analisis)]
+            if "[COMPLETAR" in self.texto_consentimiento_chat:
+                faltan.append("config/consentimiento_chat_v1.md: texto del consentimiento de chat")
         if self.audio_habilitado:
             faltan += [f"config/audio.json: {r}" for r, _ in pendientes_en(self.audio)]
             if "[COMPLETAR" in self.texto_consentimiento_audio:

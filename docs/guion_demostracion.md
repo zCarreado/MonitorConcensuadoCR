@@ -17,6 +17,7 @@
 |---|---|
 | Sin aviso | `ruido_001 ruido_002 ruido_003 ruido_004` |
 | Con aviso prioritario | `ruido_001 senal_3_1 senal_3_2 senal_3_0 ruido_020` |
+| Chat exportado | subir `ejemplos/chat_whatsapp_demo.txt` · nombre: `Ana Demo` |
 | Persona de confianza | Nombre: `Persona de prueba` · Contacto: `demo@ejemplo.test` |
 | Revisor | usuario `demo` · clave `clave-demo-12345` |
 
@@ -43,6 +44,10 @@ local, y el modelo que redacta nunca ve el texto original: solo una estructura d
 **5. Revocación y privacidad (2 min).** Volver a la ventana 1 → **Revocar y borrar mis datos**.
 - «Se borran textos, avisos, envíos y contactos. Queda solo un registro mínimo de que el consentimiento existió y se retiró.»
 - Opcional: abrir `datos\app.db` con un editor de texto y buscar el texto enviado: **no aparece en claro**.
+
+**5 bis. Chat exportado (opcional, 2 min).** En la sección «Analizar un chat exportado», subir `ejemplos/chat_whatsapp_demo.txt`
+con el nombre `Ana Demo` y aceptar el consentimiento. «Solo se analizan los mensajes de quien sube el archivo; los de la otra persona
+se descartan al leerlo.» La página de progreso termina con las rutas de ayuda, porque un mensaje propio contiene la señal de demostración.
 
 **6. Cierre (1 min).** Qué falta antes de usarlo con personas reales: asesor clínico, datos anotados, aval ético, revisión jurídica
 y de seguridad. Mostrar `docs/COMPLETAR.md`.
