@@ -1,7 +1,25 @@
 {% extends "base.html" %}
 {% block contenido %}
-<h1>Monitor consensuado de conductas de riesgo</h1>
-<p>Este servicio funciona solo si tú das tu consentimiento. Puedes revocarlo en cualquier momento y se borrarán tus datos.</p>
-<p>No es un servicio de emergencias ni sustituye la atención profesional.</p>
-<p><a href="/consentimiento">Leer el consentimiento y registrarme</a> · <a href="/acceso">Ya tengo un código</a></p>
+<section class="hero">
+ <div class="hero-copy">
+  <span class="eyebrow">Acompañamiento, a tu ritmo</span>
+  <h1>Un espacio para compartir lo que te está pasando.</h1>
+  <p class="lead">Tú decides si participar y qué compartir. Si lo haces, tu aporte se revisa con cuidado y puedes retirar tu consentimiento cuando quieras.</p>
+  <div class="button-row">
+   <a class="button" href="/consentimiento">Conocer y comenzar</a>
+   <a class="button button-secondary" href="/acceso">Ya tengo un código</a>
+  </div>
+ </div>
+ <div class="hero-art" aria-hidden="true"></div>
+</section>
+<div class="step-list" aria-label="Cómo funciona">
+ <div class="step"><strong>01 · Tú eliges</strong>Lee la información y decide si quieres participar.</div>
+ <div class="step"><strong>02 · Compartes</strong>Escribe algo o, si está habilitado, comparte una exportación de chat o un audio.</div>
+ <div class="step"><strong>03 · Una persona revisa</strong>Los mensajes propuestos pasan por revisión humana antes de enviarse.</div>
+</div>
+<section class="card-grid" aria-label="Lo que debes saber">
+ <article class="card"><span class="card-number">i</span><h3>No tienes que hacerlo</h3><p>Participar es voluntario. Puedes dejar de participar y pedir que se borren tus datos.</p></article>
+ <article class="card"><span class="card-number">↗</span><h3>Cuida lo que compartes</h3><p>Evita incluir información que no quieras compartir. Al analizar un chat, solo se procesan tus mensajes.</p></article>
+ <article class="card"><span class="card-number">♡</span><h3>No es atención de emergencia</h3><p>Este prototipo no diagnostica ni reemplaza el apoyo profesional o los servicios de emergencia.</p></article>
+</section>
 {% endblock %}

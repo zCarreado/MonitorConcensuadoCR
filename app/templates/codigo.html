@@ -1,7 +1,11 @@
 {% extends "base.html" %}
 {% block contenido %}
-<h1>Tu código de acceso</h1>
-<p class="aviso">Guárdalo ahora: <strong>se muestra una sola vez</strong> y no podemos recuperarlo.</p>
-<p style="font-size:1.4rem"><code>{{ codigo }}</code></p>
-<p><a href="/aportar">Continuar</a></p>
+<section class="reading">
+ <span class="eyebrow">Un momento importante</span>
+ <h1>Este es tu código de acceso</h1>
+ <p class="lead">Guárdalo ahora en un lugar privado. Por seguridad, solo se muestra esta vez y no podremos recuperarlo.</p>
+ <div class="notice notice-warm"><strong>Guárdalo antes de continuar.</strong> Lo necesitarás para volver a entrar.</div>
+ <p class="code-display"><code>{{ codigo }}</code></p>
+ <div class="button-row"><a class="button" href="/aportar">Ya lo guardé · continuar</a></div>
+</section>
 {% endblock %}

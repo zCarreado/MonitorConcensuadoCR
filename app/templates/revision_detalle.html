@@ -1,27 +1,51 @@
 {% extends "base.html" %}
 {% block contenido %}
-<h1>Aviso {{ a.id }}</h1>
-{% if not a.rutas_ok %}<p class="error">No hay rutas de atención verificadas para esta banda: no se puede aprobar.</p>{% endif %}
-<h2>Estructura mínima (lo único que recibió el redactor)</h2>
-<table>{% for k, v in a.estructura.items() %}<tr><th>{{ k }}</th><td>{{ v }}</td></tr>{% endfor %}</table>
-<h2>Mensaje propuesto ({{ a.origen_mensaje }})</h2>
-<pre class="texto">{{ a.mensaje_final }}</pre>
+<a href="/revision">← Volver a avisos</a>
+<span class="eyebrow" style="display:block;margin-top:1rem">Revisión humana · Aviso {{ a.id }}</span>
+<h1>Revisa la propuesta</h1>
+{% if not a.rutas_ok %}<p class="error" role="alert">No hay rutas de atención verificadas para esta banda; no se puede aprobar.</p>{% endif %}
+<section class="panel">
+ <h2>Información para la revisión</h2>
+ <p class="muted">Esta estructura mínima es lo único que recibió el redactor.</p>
+ <div class="table-wrap">
+  <table><tbody>{% for k, v in a.estructura.items() %}<tr><th>{{ k }}</th><td>{{ v }}</td></tr>{% endfor %}</tbody></table>
+ </div>
+</section>
+<section class="panel" style="margin-top:1rem">
+ <span class="eyebrow">Origen: {{ a.origen_mensaje }}</span>
+ <h2>Mensaje propuesto</h2>
+ <pre class="texto">{{ a.mensaje_final }}</pre>
+</section>
 {% if a.estado == 'pendiente_revision' %}
-<form method="post" action="/revision/{{ a.id }}/editar">
- <input type="hidden" name="csrf" value="{{ csrf }}">
- <label>Editar mensaje (conserva el marcador de rutas si aplica)
- <textarea name="mensaje" rows="8">{{ a.mensaje }}</textarea></label>
- <button type="submit">Guardar edición</button>
-</form>
-<form method="post" action="/revision/{{ a.id }}/aprobar" style="display:inline">
- <input type="hidden" name="csrf" value="{{ csrf }}"><button type="submit">Aprobar y enviar</button></form>
-<form method="post" action="/revision/{{ a.id }}/rechazar" style="display:inline">
- <input type="hidden" name="csrf" value="{{ csrf }}"><button type="submit">Rechazar</button></form>
-{% else %}<p>Estado: {{ a.estado }}</p>{% endif %}
+<section class="panel form-card" style="margin-top:1rem">
+ <h2>Editar el mensaje</h2>
+ <p class="muted">Conserva el marcador de rutas si aplica.</p>
+ <form method="post" action="/revision/{{ a.id }}/editar">
+  <input type="hidden" name="csrf" value="{{ csrf }}">
+  <label for="mensaje">Texto para enviar</label>
+  <textarea id="mensaje" name="mensaje" rows="8">{{ a.mensaje }}</textarea>
+  <div class="form-actions"><button class="button button-secondary" type="submit">Guardar edición</button></div>
+ </form>
+ <div class="button-row">
+  <form method="post" action="/revision/{{ a.id }}/aprobar">
+   <input type="hidden" name="csrf" value="{{ csrf }}"><button class="button" type="submit">Aprobar y enviar</button>
+  </form>
+  <form method="post" action="/revision/{{ a.id }}/rechazar">
+   <input type="hidden" name="csrf" value="{{ csrf }}"><button class="button button-danger" type="submit">Rechazar propuesta</button>
+  </form>
+ </div>
+</section>
+{% else %}<p class="notice">Estado de este aviso: <strong>{{ a.estado }}</strong></p>{% endif %}
 {% if puede_ver_texto %}
- {% if texto %}<h2>Texto original (este acceso queda registrado)</h2><pre class="texto">{{ texto }}</pre>
- {% else %}<form method="post" action="/revision/{{ a.id }}/ver-texto">
- <input type="hidden" name="csrf" value="{{ csrf }}"><button type="submit">Ver texto original (queda registrado)</button></form>{% endif %}
+ <section class="notice notice-warm">
+ {% if texto %}
+  <h2>Texto original</h2><p>Este acceso queda registrado.</p><pre class="texto">{{ texto }}</pre>
+ {% else %}
+  <h2>Acceso al texto original</h2><p>El acceso queda registrado en la auditoría.</p>
+  <form method="post" action="/revision/{{ a.id }}/ver-texto">
+   <input type="hidden" name="csrf" value="{{ csrf }}"><button class="button button-secondary" type="submit">Ver texto original</button>
+  </form>
+ {% endif %}
+ </section>
 {% endif %}
-<p><a href="/revision">Volver a la lista</a></p>
 {% endblock %}

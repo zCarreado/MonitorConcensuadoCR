@@ -1,5 +1,12 @@
 {% extends "base.html" %}
 {% block contenido %}
-<h1>Consentimiento revocado</h1>
-<p>Se borraron tus textos ({{ cuenta.aportes }}), avisos ({{ cuenta.avisos }}) y contactos. Solo queda un registro mínimo de que diste y retiraste tu consentimiento.</p>
+<section class="reading">
+ <span class="eyebrow">Decisión guardada</span>
+ <h1>Tu consentimiento fue retirado</h1>
+ <div class="notice">
+  <p>Se borraron tus textos ({{ cuenta.aportes }}), avisos ({{ cuenta.avisos }}) y contactos.</p>
+  <p>Solo queda un registro mínimo de que diste y retiraste tu consentimiento.</p>
+ </div>
+ <a class="button button-secondary" href="/">Volver al inicio</a>
+</section>
 {% endblock %}

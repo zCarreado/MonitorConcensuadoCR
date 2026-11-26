@@ -1,9 +1,14 @@
 {% extends "base.html" %}
 {% block contenido %}
-<h1>Acceder</h1>
-{% if error %}<p class="error">{{ error }}</p>{% endif %}
-<form method="post" action="/acceso">
- <label>Código de acceso <input type="text" name="codigo" autocomplete="off"></label>
- <button type="submit">Entrar</button>
-</form>
+<section class="reading">
+ <span class="eyebrow">Qué bueno verte</span>
+ <h1>Entra con tu código</h1>
+ <p class="lead">Usa el código que recibiste al registrarte. Por seguridad, no lo compartas con otras personas.</p>
+ {% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+ <form class="panel form-card" method="post" action="/acceso">
+  <label for="codigo">Código de acceso</label>
+  <input id="codigo" type="text" name="codigo" autocomplete="off" autocapitalize="off" spellcheck="false" required>
+  <div class="button-row"><button class="button" type="submit">Continuar</button><a class="button button-secondary" href="/">Volver al inicio</a></div>
+ </form>
+</section>
 {% endblock %}

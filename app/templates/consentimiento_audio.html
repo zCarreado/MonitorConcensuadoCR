@@ -1,13 +1,16 @@
 {% extends "base.html" %}
 {% block contenido %}
-<h1>Consentimiento para enviar audio</h1>
-{% if error %}<p class="error">{{ error }}</p>{% endif %}
-<p class="aviso">El audio se envía a un proveedor externo para convertirlo en texto. Es opcional: siempre puedes escribir el texto.</p>
-<pre class="texto">{{ texto }}</pre>
-<form method="post" action="/audio/consentimiento">
- <input type="hidden" name="csrf" value="{{ csrf }}">
- <label><input type="checkbox" name="acepto"> He leído y acepto enviar audio</label><br>
- <button type="submit">Continuar</button>
-</form>
-<p><a href="/aportar">Volver y escribir el texto</a></p>
+<article class="reading">
+ <span class="eyebrow">Opción voluntaria</span>
+ <h1>Consentimiento para enviar audio</h1>
+ <p class="lead">Puedes usar el sistema sin enviar audio: siempre tienes la opción de escribir.</p>
+ <div class="notice notice-warm"><strong>Ten en cuenta:</strong> el audio se envía a un proveedor externo para convertirlo en texto.</div>
+ {% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+ <div class="consent-copy">{{ texto }}</div>
+ <form class="panel" method="post" action="/audio/consentimiento" style="margin-top:1.25rem">
+  <input type="hidden" name="csrf" value="{{ csrf }}">
+  <label class="checkbox-label"><input type="checkbox" name="acepto"> He leído y acepto enviar audio a un proveedor externo para transcribirlo.</label>
+  <div class="button-row"><button class="button" type="submit">Guardar mi decisión</button><a class="button button-secondary" href="/aportar">Prefiero escribir</a></div>
+ </form>
+</article>
 {% endblock %}

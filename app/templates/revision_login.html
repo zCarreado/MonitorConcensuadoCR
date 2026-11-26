@@ -1,10 +1,16 @@
 {% extends "base.html" %}
 {% block contenido %}
-<h1>Equipo revisor</h1>
-{% if error %}<p class="error">{{ error }}</p>{% endif %}
-<form method="post" action="/revision/acceso">
- <label>Usuario <input type="text" name="usuario"></label>
- <label>Clave <input type="password" name="clave"></label>
- <button type="submit">Entrar</button>
-</form>
+<section class="reading">
+ <span class="eyebrow">Acceso del equipo</span>
+ <h1>Panel de revisión</h1>
+ <p class="lead">Ingresa con las credenciales de tu equipo para revisar los avisos pendientes.</p>
+ {% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+ <form class="panel form-card" method="post" action="/revision/acceso">
+  <label for="usuario">Usuario</label>
+  <input id="usuario" type="text" name="usuario" autocomplete="username" required>
+  <label for="clave">Clave</label>
+  <input id="clave" type="password" name="clave" autocomplete="current-password" required>
+  <div class="form-actions"><button class="button" type="submit">Entrar al panel</button></div>
+ </form>
+</section>
 {% endblock %}

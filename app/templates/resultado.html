@@ -1,14 +1,24 @@
 {% extends "base.html" %}
 {% block contenido %}
-<h1>Gracias por compartir</h1>
-{% if res.mostrar_rutas %}
-<div class="aviso"><p>Si estás pasando por un momento difícil, estas son opciones de ayuda disponibles ahora:</p>
-<pre class="texto">{{ res.rutas_texto }}</pre></div>
-{% endif %}
-{% if res.aviso_generado and res.vista_previa %}
-<h2>Mensaje propuesto (borrador)</h2>
-<p>Este mensaje será revisado por el equipo antes de enviarse a tus personas de confianza.</p>
-<pre class="texto">{{ res.vista_previa }}</pre>
-{% endif %}
-<p><a href="/aportar">Volver</a></p>
+<section class="reading">
+ <span class="eyebrow">Gracias por confiar</span>
+ <h1>Tu aporte fue recibido</h1>
+ <p class="lead">Gracias por compartirlo. Si se preparó un mensaje, una persona del equipo lo revisará antes de enviarlo.</p>
+ {% if res.mostrar_rutas %}
+ <div class="notice notice-warm">
+  <h2>Opciones de ayuda disponibles</h2>
+  <p>Si estás pasando por un momento difícil, estas son opciones de ayuda disponibles ahora:</p>
+  <pre class="texto">{{ res.rutas_texto }}</pre>
+ </div>
+ {% endif %}
+ {% if res.aviso_generado and res.vista_previa %}
+ <section class="panel">
+  <span class="eyebrow">Borrador para revisar</span>
+  <h2>Mensaje propuesto</h2>
+  <p>Este mensaje todavía no se ha enviado. El equipo lo revisará antes de compartirlo con tus personas de confianza.</p>
+  <pre class="texto">{{ res.vista_previa }}</pre>
+ </section>
+ {% endif %}
+ <div class="button-row"><a class="button button-secondary" href="/aportar">Volver a mi espacio</a></div>
+</section>
 {% endblock %}

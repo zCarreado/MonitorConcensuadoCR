@@ -1,25 +1,37 @@
 {% extends "base.html" %}
 {% block extra_head %}{% if t.estado in ('en_cola', 'procesando') %}<meta http-equiv="refresh" content="5">{% endif %}{% endblock %}
 {% block contenido %}
-<h1>Análisis del chat</h1>
-{% if t.estado in ('en_cola', 'procesando') %}
- <p class="aviso">Estamos analizando tus mensajes{% if t.audios_total %} y tus audios (puede tardar varios minutos){% endif %}. Esta página se actualiza sola.</p>
- <p>Mensajes analizados: {{ t.procesados }} de {{ t.mensajes_texto }}{% if t.audios_total %} · Audios transcritos: {{ t.audios_hechos }} de {{ t.audios_total }}{% endif %}</p>
-{% elif t.estado == 'error' %}
- <p class="error">No se pudo completar el análisis. Inténtalo de nuevo o escribe el texto directamente.</p>
-{% else %}
- <p>Listo. Se analizaron {{ t.procesados }} mensajes tuyos{% if t.audios_hechos %} y {{ t.audios_hechos }} audios{% endif %}.</p>
- {% if t.audios_omitidos %}<p class="aviso">{{ t.audios_omitidos }} audio(s) no se pudieron analizar (no estaban en la exportación, no se aceptó el consentimiento de audio o fallaron). Para analizarlos, exporta el chat <strong>con multimedia</strong>.</p>{% endif %}
+<section class="reading">
+ <span class="eyebrow">Tu conversación</span>
+ <h1>Estamos analizando tu exportación</h1>
+ {% if t.estado in ('en_cola', 'procesando') %}
+ <div class="panel">
+  <span class="status">En curso</span>
+  <p class="lead">Estamos analizando tus mensajes{% if t.audios_total %} y tus audios; esto puede tardar varios minutos{% endif %}.</p>
+  <p>Mensajes analizados: <strong>{{ t.procesados }} de {{ t.mensajes_texto }}</strong>{% if t.audios_total %}<br>Audios transcritos: <strong>{{ t.audios_hechos }} de {{ t.audios_total }}</strong>{% endif %}</p>
+  <p class="muted">Esta página se actualizará automáticamente.</p>
+ </div>
+ {% elif t.estado == 'error' %}
+ <div class="error" role="alert"><strong>No se pudo completar el análisis.</strong><p>Inténtalo de nuevo o comparte el texto directamente.</p></div>
+ {% else %}
+ <div class="notice">
+  <span class="status">Listo</span>
+  <p>Se analizaron {{ t.procesados }} mensajes tuyos{% if t.audios_hechos %} y {{ t.audios_hechos }} audios{% endif %}.</p>
+ </div>
+ {% if t.audios_omitidos %}<div class="notice notice-warm">{{ t.audios_omitidos }} audio(s) no se pudieron analizar. Puede que no estuvieran en la exportación, que faltara el consentimiento de audio o que hubiera un problema al transcribirlos. Para incluirlos, exporta el chat <strong>con multimedia</strong>.</div>{% endif %}
  {% set res = t.resultado %}
  {% if res and res.mostrar_rutas %}
- <div class="aviso"><p>Si estás pasando por un momento difícil, estas son opciones de ayuda disponibles ahora:</p>
- <pre class="texto">{{ res.rutas_texto }}</pre></div>
+ <div class="notice notice-warm"><h2>Opciones de ayuda disponibles</h2><p>Si estás pasando por un momento difícil, estas son opciones de ayuda disponibles ahora:</p><pre class="texto">{{ res.rutas_texto }}</pre></div>
  {% endif %}
  {% if res and res.vista_previa %}
- <h2>Mensaje propuesto (borrador)</h2>
- <p>Este mensaje será revisado por el equipo antes de enviarse a tus personas de confianza.</p>
- <pre class="texto">{{ res.vista_previa }}</pre>
+ <section class="panel">
+  <span class="eyebrow">Borrador para revisar</span>
+  <h2>Mensaje propuesto</h2>
+  <p>Este mensaje será revisado por el equipo antes de enviarse a tus personas de confianza.</p>
+  <pre class="texto">{{ res.vista_previa }}</pre>
+ </section>
  {% endif %}
-{% endif %}
-<p><a href="/aportar">Volver</a></p>
+ {% endif %}
+ <div class="button-row"><a class="button button-secondary" href="/aportar">Volver a mi espacio</a></div>
+</section>
 {% endblock %}

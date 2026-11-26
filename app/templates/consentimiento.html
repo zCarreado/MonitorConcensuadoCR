@@ -1,10 +1,14 @@
 {% extends "base.html" %}
 {% block contenido %}
-<h1>Consentimiento informado</h1>
-{% if error %}<p class="error">{{ error }}</p>{% endif %}
-<pre class="texto">{{ texto }}</pre>
-<form method="post" action="/consentimiento">
- <label><input type="checkbox" name="acepto"> He leído y acepto</label><br>
- <button type="submit">Continuar</button>
-</form>
+<article class="reading">
+ <span class="eyebrow">Antes de comenzar</span>
+ <h1>Tu consentimiento, con calma</h1>
+ <p class="lead">Lee la información y decide si quieres continuar. No tienes que aceptar; si cambias de opinión más adelante, puedes retirar tu consentimiento.</p>
+ {% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+ <div class="consent-copy">{{ texto }}</div>
+ <form class="panel" method="post" action="/consentimiento" style="margin-top:1.25rem">
+  <label class="checkbox-label"><input type="checkbox" name="acepto"> He leído la información y acepto participar.</label>
+  <div class="button-row"><button class="button" type="submit">Continuar</button><a href="/" class="button button-secondary">Volver al inicio</a></div>
+ </form>
+</article>
 {% endblock %}

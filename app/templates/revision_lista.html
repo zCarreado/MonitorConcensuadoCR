@@ -1,11 +1,16 @@
 {% extends "base.html" %}
 {% block contenido %}
-<h1>Avisos pendientes de revisión</h1>
-<table>
-<tr><th>Id</th><th>Banda</th><th>Confianza</th><th>Origen del mensaje</th><th>Creado</th><th></th></tr>
-{% for a in avisos %}
-<tr><td>{{ a.id }}</td><td>{{ a.banda }}</td><td>{{ a.confianza_banda }}</td><td>{{ a.origen_mensaje }}</td><td>{{ a.creado_en }}</td>
-<td><a href="/revision/{{ a.id }}">Revisar</a></td></tr>
-{% else %}<tr><td colspan="6">No hay avisos pendientes.</td></tr>{% endfor %}
-</table>
+<span class="eyebrow">Equipo revisor</span>
+<h1>Avisos pendientes</h1>
+<p class="lead">Revisa cada propuesta con cuidado antes de aprobarla o rechazarla.</p>
+<div class="table-wrap">
+ <table>
+  <thead><tr><th>Referencia</th><th>Nivel</th><th>Confianza</th><th>Origen</th><th>Fecha</th><th><span class="sr-only">Acción</span></th></tr></thead>
+  <tbody>
+  {% for a in avisos %}
+  <tr><td>#{{ a.id }}</td><td><span class="status">{{ a.banda }}</span></td><td>{{ a.confianza_banda }}</td><td>{{ a.origen_mensaje }}</td><td>{{ a.creado_en }}</td><td><a href="/revision/{{ a.id }}">Abrir aviso</a></td></tr>
+  {% else %}<tr><td colspan="6">No hay avisos pendientes por ahora.</td></tr>{% endfor %}
+  </tbody>
+ </table>
+</div>
 {% endblock %}
