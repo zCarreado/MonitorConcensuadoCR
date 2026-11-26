@@ -14,8 +14,9 @@ uvicorn[standard]>=0.29
 python-multipart>=0.0.9
 # PostgreSQL en producción (opcional)
 # psycopg[binary]>=3.1
-# Afinamiento de BETO/RoBERTa (fase 2) y del redactor (fase 3): GPU recomendada
+# Afinamiento de BETO/RoBERTa (fase 2) y del redactor (fase 3): GPU requerida
+# Instalar torch con el build CUDA apropiado desde https://pytorch.org/get-started/locally/
 # torch>=2.1
-# transformers>=4.41
+# transformers>=4.41,<5
 # accelerate>=0.30
 # peft>=0.10

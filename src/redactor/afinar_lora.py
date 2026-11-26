@@ -64,6 +64,9 @@ def main():
     ap.add_argument("--semilla", type=int, default=C.SEMILLA)
     args = ap.parse_args()
 
+    if not torch.cuda.is_available():
+        raise SystemExit("No se detectó CUDA. Instala PyTorch con soporte para tu GPU antes de afinar el redactor.")
+
     set_seed(args.semilla)
     tok = AutoTokenizer.from_pretrained(args.modelo_base)
     if tok.pad_token is None:
