@@ -14,8 +14,8 @@ from src.chat.whatsapp import analizar_whatsapp
 from tests import test_audio as ta
 from tests.test_app import Base, SECRETO
 
-ALTO = "ruido_006 senal_3_1 senal_3_2 senal_3_0 ruido_020"
-BAJO = "ruido_001 ruido_002 ruido_003"
+ALTO = "Pienso hacerme daño hoy y temo no poder mantenerme a salvo. Necesito que alguien de confianza me acompañe y me ayude ahora."
+BAJO = "Hoy estoy tranquila y tengo planes de salir con mis amistades; me siento bien."
 OPUS_A = b"OggS" + b"\x00" * 1200 + b"AUD-PROPIO"
 OPUS_B = b"OggS" + b"\x00" * 1200 + b"AUD-OTRA-PERSONA"
 
@@ -35,7 +35,7 @@ def chat_android(propio_audio="PTT-20240312-WA0001.opus", otro_audio="PTT-202403
         f"12/3/24, 14:32 - Luis Demo: {ALTO}",
         f"12/3/24, 14:33 - Ana Demo: {propio_audio} (archivo adjunto)",
         f"12/3/24, 14:34 - Luis Demo: {otro_audio} (archivo adjunto)",
-        f"12/3/24, 14:35 - Ana Demo: ruido_004 NOGUARDAR_xyz",
+        f"12/3/24, 14:35 - Ana Demo: Hoy voy a leer un libro y descansar. NOGUARDAR_xyz",
         "segunda línea del mismo mensaje",
     ])
 
@@ -179,7 +179,7 @@ class TestAnalisisChat(Base):
         self.assertEqual(tr["marcados"], 0)
         # nada de lo analizado se guardó: ni los mensajes ajenos, ni los propios no marcados, ni nombres
         dump = self._volcado(sv) + self.dbpath.read_bytes().decode("latin-1")
-        for prohibido in ["Luis Demo", "senal_3_1", "NOGUARDAR_xyz", BAJO]:
+        for prohibido in ["Luis Demo", ALTO, "NOGUARDAR_xyz", BAJO]:
             self.assertNotIn(prohibido, dump)
         with sv.db.tx() as t:
             self.assertEqual(t.uno("SELECT COUNT(*) AS n FROM aportes")["n"], 0)
@@ -187,7 +187,7 @@ class TestAnalisisChat(Base):
     def test_aviso_y_solo_se_guardan_los_fragmentos_marcados(self):
         sv = self.armar_chat()
         pid = self._persona(sv)
-        txt = chat_android().replace("ruido_004 NOGUARDAR_xyz", f"{ALTO} SOLOESTE_abc")
+        txt = chat_android().replace("Hoy voy a leer un libro y descansar. NOGUARDAR_xyz", f"{ALTO} SOLOESTE_abc")
         tid = sv.iniciar_analisis_chat(pid, txt.encode(), "ana demo", acepto_chat=True, en_segundo_plano=False)
         tr = sv.obtener_trabajo(pid, tid)
         self.assertGreaterEqual(tr["marcados"], 1)
@@ -327,7 +327,7 @@ class TestAnalisisChat(Base):
     def test_auditoria_sin_texto_ni_nombres(self):
         sv = self.armar_chat()
         pid = self._persona(sv)
-        txt = chat_android().replace("ruido_004 NOGUARDAR_xyz", f"{ALTO} {SECRETO}")
+        txt = chat_android().replace("Hoy voy a leer un libro y descansar. NOGUARDAR_xyz", f"{ALTO} {SECRETO}")
         sv.iniciar_analisis_chat(pid, txt.encode(), "Ana Demo", acepto_chat=True, en_segundo_plano=False)
         with sv.db.tx() as t:
             aud = json.dumps(t.todos("SELECT * FROM auditoria"))
@@ -351,7 +351,7 @@ class TestTextosLargos(Base):
         sv = self.armar()
         pid, _ = sv.registrar_persona("v")
         # señal solo al final de un texto largo (≈ 20 000 caracteres): se detecta por ventanas
-        largo = "ruido_001 " * 1900 + "senal_3_1 senal_3_2 senal_3_0"
+        largo = "Hoy estoy bien y quiero descansar. " * 900 + ALTO
         self.assertGreater(len(largo), 19000)
         self.assertTrue(sv.enviar_aporte(pid, largo)["aviso_generado"])
         self.assertGreater(self.clf.clasificar_largo(largo)["ventanas"], 5)

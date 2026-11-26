@@ -61,6 +61,7 @@ def escanear_proyecto(root=C.ROOT) -> dict:
     res = {}
     audio_activo = cargar_json(Path(root, "config", "audio.json")).get("habilitado") is True
     chat_activo = cargar_json(Path(root, "config", "analisis.json")).get("chat_habilitado", True) is True
+    politicas = cargar_json(Path(root, "config", "politicas.json"))
     for f in sorted(Path(root, "config").glob("*")):
         if not audio_activo and f.name in ARCHIVOS_AUDIO:      # solo se exigen si el audio está habilitado
             continue
@@ -75,5 +76,9 @@ def escanear_proyecto(root=C.ROOT) -> dict:
         else:
             continue
         if p:
-            res[str(f.relative_to(root))] = p
+            res[f.relative_to(root).as_posix()] = p
+    if politicas.get("_solo_demostracion") is True:
+        res.setdefault("config/politicas.json", []).append(
+            ("solo_demostracion", "Valores ficticios: reemplazar y validar antes de usar con personas reales")
+        )
     return res

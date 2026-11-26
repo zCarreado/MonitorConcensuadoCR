@@ -15,8 +15,9 @@
 ## Textos para copiar
 | Para | Texto |
 |---|---|
-| Sin aviso | `ruido_001 ruido_002 ruido_003 ruido_004` |
-| Con aviso prioritario | `ruido_001 senal_3_1 senal_3_2 senal_3_0 ruido_020` |
+| Sin aviso | `Hoy estoy tranquila y tengo planes de salir con mis amistades; me siento bien.` |
+| Con aviso prioritario | `Pienso hacerme daño hoy y temo no poder mantenerme a salvo. Necesito que alguien de confianza me acompañe y me ayude ahora.` |
+| Otro ejemplo prioritario | `Me preocupa que pueda hacerme daño esta noche; no puedo asegurar que estaré a salvo. ¿Puedes venir y quedarte conmigo mientras buscamos ayuda?` |
 | Chat exportado | subir `ejemplos/chat_whatsapp_demo.txt` · nombre: `Ana Demo` |
 | Persona de confianza | Nombre: `Persona de prueba` · Contacto: `demo@ejemplo.test` |
 | Revisor | usuario `demo` · clave `clave-demo-12345` |
@@ -47,7 +48,7 @@ local, y el modelo que redacta nunca ve el texto original: solo una estructura d
 
 **5 bis. Chat exportado (opcional, 2 min).** En la sección «Analizar un chat exportado», subir `ejemplos/chat_whatsapp_demo.txt`
 con el nombre `Ana Demo` y aceptar el consentimiento. «Solo se analizan los mensajes de quien sube el archivo; los de la otra persona
-se descartan al leerlo.» La página de progreso termina con las rutas de ayuda, porque un mensaje propio contiene la señal de demostración.
+se descartan al leerlo.» La página de progreso termina con las rutas de ayuda, porque un mensaje propio contiene el ejemplo ficticio de riesgo alto.
 
 **6. Cierre (1 min).** Qué falta antes de usarlo con personas reales: asesor clínico, datos anotados, aval ético, revisión jurídica
 y de seguridad. Mostrar `docs/COMPLETAR.md`.
@@ -56,8 +57,8 @@ y de seguridad. Mostrar `docs/COMPLETAR.md`.
 - **Sí:** «Es un prototipo; demuestra el flujo y las garantías de privacidad.» · «No es un servicio de emergencias.» ·
   «La decisión final siempre es de una persona.»
 - **No:** presentar cifras de precisión (las de la prueba de humo son de datos sintéticos) ni insinuar que ya detecta riesgo real.
-- Si alguien escribe una frase real y no pasa nada: «Es un modelo de juguete; con datos reales anotados por profesionales
-  se entrena el modelo de verdad.»
+- Los ejemplos y el modelo son ficticios y solo sirven para recorrer el flujo. No introducir historias reales ni interpretar el resultado
+  como una evaluación de riesgo.
 
 ## Preguntas que probablemente harán
 | Pregunta | Respuesta corta |

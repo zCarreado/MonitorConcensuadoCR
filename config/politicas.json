@@ -1,13 +1,14 @@
 {
-  "_nota": "Quién lo completa: equipo del proyecto con asesoría jurídica y comité de ética. Son decisiones de política, no técnicas.",
-  "version_politica": "[COMPLETAR: identificador de la versión de la política de datos, ej. v1-2026-11]",
-  "responsable_tratamiento": "[COMPLETAR: entidad responsable del tratamiento de datos y contacto, según la Ley 1581 de 2012]",
-  "retencion_aportes_dias": "[COMPLETAR: días que se conservan los textos y avisos antes de borrarse automáticamente]",
-  "revisor_ve_texto_original": "[COMPLETAR: true o false. Si el equipo revisor puede ver el texto original de la persona]",
-  "mostrar_vista_previa_a_persona": "[COMPLETAR: true o false. Si la persona ve el mensaje antes de que se envíe]",
+  "_nota": "CONFIGURACIÓN FICTICIA DE DEMOSTRACIÓN. No usar con personas reales. Revisar todas las decisiones con el equipo, asesoría jurídica y comité de ética.",
+  "_solo_demostracion": true,
+  "version_politica": "politica-demo-ficticia-v1",
+  "responsable_tratamiento": "Entidad ficticia de demostración; contacto: privacidad@example.invalid",
+  "retencion_aportes_dias": 30,
+  "revisor_ve_texto_original": false,
+  "mostrar_vista_previa_a_persona": true,
   "mostrar_rutas_a_persona_si_prioritario": true,
   "_nota_rutas": "Recomendado dejar en true: la persona ve de inmediato las rutas de atención verificadas. Cambiarlo solo con el asesor clínico.",
-  "canal_envio": "[COMPLETAR: canal por el que se avisa a la persona de confianza: correo, sms u otro]",
-  "max_destinatarios_por_persona": "[COMPLETAR: número máximo de personas de confianza por persona]",
-  "protocolo_sin_destinatario": "[COMPLETAR: qué hace el equipo cuando hay un aviso prioritario y la persona no registró a nadie de confianza]"
+  "canal_envio": "demo",
+  "max_destinatarios_por_persona": 3,
+  "protocolo_sin_destinatario": "Ejemplo ficticio: no hay equipo de guardia ni destinatario real. Mostrar únicamente la ruta de demostración; no asumir que alguien atenderá el aviso."
 }

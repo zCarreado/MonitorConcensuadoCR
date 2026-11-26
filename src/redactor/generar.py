@@ -4,7 +4,7 @@ Flujo de `Redactor.redactar(estructura)`:
   1. valida la estructura mínima (rechaza cualquier dato extra);
   2. si el backend es "lora": genera con el modelo, verifica el mensaje y reintenta hasta `max_intentos`;
   3. si ningún intento pasa el verificador (o el backend es "respaldo"): usa el mensaje de respaldo
-     redactado por los psicólogos (config/mensajes_respaldo.csv).
+     configurado (config/mensajes_respaldo.csv), que requiere revisión profesional para uso real.
 Las rutas de atención NO las escribe el modelo: el que llama las inserta con `rutas.insertar`.
 """
 import csv
@@ -45,6 +45,10 @@ class Redactor:
         with open(self.respaldo_csv, encoding="utf-8", newline="") as f:
             for fila in csv.DictReader(f):
                 if fila["nivel_banda"] == banda and fila["mensaje"].strip() and not es_pendiente(fila["mensaje"]):
+                    if fila.get("solo_demostracion", "").strip().lower() == "true" and not self.demo:
+                        raise PendienteError(
+                            f"config/mensajes_respaldo.csv: el mensaje para '{banda}' es ficticio, solo para demostración"
+                        )
                     return fila["mensaje"].strip()
         if self.demo:
             return DEMO_MENSAJES[banda]

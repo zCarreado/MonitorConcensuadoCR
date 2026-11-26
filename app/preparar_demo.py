@@ -4,16 +4,20 @@ Uso:  python -m app.preparar_demo [--reiniciar]
 SOLO funciona en modo demo (MODO_DEMO=1): crea una cuenta con una clave conocida, algo que jamás debe existir en producción.
 """
 import argparse
+import hashlib
 import subprocess
 import sys
+from pathlib import Path
 
 from app import generar_env
 from app.ajustes import Ajustes
 from app.fabrica import construir_servicio
 from src import config as C
+from src.make_synthetic import EJEMPLO_RIESGO_ALTO_ALTERNATIVO, VERSION_GENERADOR
 
 USUARIO_DEMO = "demo"
 CLAVE_DEMO = "clave-demo-12345"
+MODELO_DEMO = C.SALIDAS / "baseline"
 PASOS_MODELO = [
     ["-m", "src.make_synthetic"],
     ["-m", "src.data_utils", "--entrada", "datos/dataset.csv"],
@@ -21,6 +25,26 @@ PASOS_MODELO = [
     ["-m", "src.calibrate", "--modelo", "baseline"],
     ["-m", "src.thresholds", "--modelo", "baseline"],
 ]
+
+
+def modelo_demo_actualizado(modelo_dir=MODELO_DEMO):
+    modelo = Path(modelo_dir) / "modelo.joblib"
+    marca = Path(modelo_dir) / "modelo_demo.version"
+    if not modelo.is_file() or not marca.is_file():
+        return False
+    huella = hashlib.sha256(modelo.read_bytes()).hexdigest()
+    return marca.read_text(encoding="utf-8").splitlines() == [VERSION_GENERADOR, huella]
+
+
+def marcar_modelo_demo(modelo_dir=MODELO_DEMO):
+    modelo_dir = Path(modelo_dir)
+    modelo = modelo_dir / "modelo.joblib"
+    if not modelo.is_file():
+        raise FileNotFoundError(f"No se generó el modelo de demostración esperado: {modelo}")
+    huella = hashlib.sha256(modelo.read_bytes()).hexdigest()
+    (modelo_dir / "modelo_demo.version").write_text(
+        f"{VERSION_GENERADOR}\n{huella}\n", encoding="utf-8"
+    )
 
 
 def main():
@@ -33,14 +57,18 @@ def main():
     if not aj.demo:
         sys.exit("Este script solo funciona con MODO_DEMO=1 en el archivo .env. No lo uses en producción.")
 
-    if not (C.SALIDAS / "baseline" / "modelo.joblib").exists():
-        print("Entrenando el modelo de juguete con datos sintéticos (unos segundos)...")
+    if not modelo_demo_actualizado():
+        print("Entrenando o actualizando el modelo de demostración...")
+        marca = MODELO_DEMO / "modelo_demo.version"
+        if marca.exists():
+            marca.unlink()
         for paso in PASOS_MODELO:
             r = subprocess.run([sys.executable] + paso, cwd=str(C.ROOT), capture_output=True, text=True)
             if r.returncode != 0:
                 sys.exit(f"Falló el paso {' '.join(paso)}:\n{r.stderr[-800:]}")
+        marcar_modelo_demo()
     else:
-        print("Modelo de juguete ya disponible.")
+        print("Modelo de demostración actualizado.")
 
     if args.reiniciar and not aj.database_url.startswith("postgres"):
         ruta = C.ROOT / aj.database_url.replace("sqlite:///", "", 1)
@@ -58,11 +86,12 @@ def main():
 ==================== DEMO LISTA ====================
 1. Inicia la aplicación:   iniciar_app_windows.bat   (http://127.0.0.1:8000)
 2. Cuenta del equipo revisor (solo demo):  usuario = {USUARIO_DEMO}   clave = {CLAVE_DEMO}
-3. Texto SIN aviso:  ruido_001 ruido_002 ruido_003 ruido_004
-   Texto CON aviso:  ruido_001 senal_3_1 senal_3_2 senal_3_0 ruido_020
+3. Texto SIN aviso:  Hoy estoy tranquila y tengo planes de salir con mis amistades; me siento bien.
+   Texto CON aviso:  Pienso hacerme daño hoy y temo no poder mantenerme a salvo. Necesito que alguien de confianza me acompañe y me ayude ahora.
+   Otro ejemplo prioritario:  {EJEMPLO_RIESGO_ALTO_ALTERNATIVO}
 4. Chat de ejemplo para la sección «Analizar un chat exportado»:  ejemplos/chat_whatsapp_demo.txt
    (tu nombre en el chat: Ana Demo; también hay uno de Telegram: ejemplos/chat_telegram_demo.json)
-   El modelo es de juguete: frases reales NO dispararán avisos. Es lo esperado.
+   Los ejemplos son ficticios; el modelo es de juguete y no detecta riesgo real.
 5. Guion completo en docs/guion_demostracion.md
 ====================================================""")
 

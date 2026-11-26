@@ -16,6 +16,8 @@ def resumen_pares():
     ruta = C.DATOS_REDACTOR / "pares.csv"
     if not ruta.exists():
         ruta = C.DATOS_REDACTOR / "pares_plantilla.csv"
+    if not ruta.exists():
+        return None, 0, 0
     with open(ruta, encoding="utf-8", newline="") as f:
         filas = list(csv.DictReader(f))
     aprobadas = [r for r in filas if r.get("estado") == "aprobado" and not es_pendiente(r.get("mensaje_referencia", ""))]
@@ -34,8 +36,11 @@ def main():
         for donde, texto in items:
             print(f"  - {donde}: {texto[:110]}")
     nombre, ok, n = resumen_pares()
-    print(f"\ndatos/redactor/{nombre}: {ok} pares aprobados de {n} filas "
-          f"(se recomiendan al menos 200; ver docs/COMPLETAR.md)")
+    if nombre is None:
+        print("\ndatos/redactor/pares.csv: no existe pares.csv ni pares_plantilla.csv; no se pudo evaluar el redactor")
+    else:
+        print(f"\ndatos/redactor/{nombre}: {ok} pares aprobados de {n} filas "
+              f"(se recomiendan al menos 200; ver docs/COMPLETAR.md)")
     print(f"\nTotal de datos de configuración pendientes: {total}")
     if total and not args.solo_informar:
         sys.exit(1)

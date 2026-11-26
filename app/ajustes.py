@@ -1,7 +1,7 @@
 """Carga de ajustes: variables de entorno (.env) + config/*.json.
 
-Modo demostración (MODO_DEMO=1): los datos que el equipo aún no completó usan valores de juguete y se
-muestra un aviso. SIN modo demo, la aplicación NO arranca mientras quede algo por completar.
+Modo demostración (MODO_DEMO=1): los datos ficticios se usan solo para probar el flujo y se muestra un aviso.
+Sin modo demo, la aplicación NO arranca mientras quede configuración ficticia o incompleta.
 """
 import os
 import secrets
@@ -116,6 +116,8 @@ class Ajustes:
     def validar_arranque(self):
         faltan = [f"config/reglas_decision.json: {r}" for r, _ in pendientes_en(self.decision)]
         faltan += [f"config/politicas.json: {r}" for r, _ in pendientes_en(self.politicas)]
+        if self.politicas.get("_solo_demostracion") is True:
+            faltan.append("config/politicas.json: la configuración contiene valores ficticios; no usar con personas reales")
         if es_pendiente(self.texto_consentimiento) or "[COMPLETAR" in self.texto_consentimiento:
             faltan.append("config/consentimiento_v1.md: texto del consentimiento")
         if self.chat_habilitado:
@@ -138,4 +140,7 @@ class Ajustes:
             if faltan:
                 raise PendienteError("La aplicación no arranca: faltan datos por completar:\n  - " + "\n  - ".join(faltan))
         elif faltan:
-            warnings.warn(f"MODO DEMO: {len(faltan)} datos pendientes usan valores de juguete (python -m src.verificar_pendientes)")
+            warnings.warn(
+                f"MODO DEMO: {len(faltan)} validaciones pendientes por configuración ficticia o incompleta "
+                "(python -m src.verificar_pendientes)"
+            )

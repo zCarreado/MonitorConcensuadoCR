@@ -9,6 +9,8 @@ DEMO = {"longitud_max_caracteres": 700}
 
 def cargar_reglas(demo: bool = False, ruta=None) -> dict:
     cfg = cargar_json(ruta or (C.CONFIG / "reglas_mensaje.json"))
+    if cfg.get("_solo_demostracion") is True and not demo:
+        raise PendienteError("config/reglas_mensaje.json: reglas ficticias, solo para demostración")
     reglas = {
         "longitud_min": int(cfg["longitud_min_caracteres"]),
         "elementos_obligatorios": cfg.get("elementos_obligatorios", {}),

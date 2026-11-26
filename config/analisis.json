@@ -1,7 +1,7 @@
 {
-  "_nota": "Límites del análisis de textos largos y de chats exportados (WhatsApp, Telegram). Los números pueden ajustarse; los pendientes los define el equipo.",
+  "_nota": "EJEMPLO FICTICIO SOLO PARA DEMOSTRACIÓN. Límites ilustrativos; validar con el equipo antes de cualquier uso real.",
   "chat_habilitado": true,
-  "version_consentimiento_chat": "[COMPLETAR: identificador de la versión del consentimiento para analizar chats exportados]",
+  "version_consentimiento_chat": "consentimiento-chat-demo-ficticio-v1",
   "max_caracteres_texto": 50000,
   "max_caracteres_por_mensaje": 10000,
   "max_mensajes_exportacion": 50000,

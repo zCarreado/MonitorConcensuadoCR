@@ -1,3 +1,3 @@
-nivel_banda,mensaje,redactado_por,revisado_por,fecha
-prioritario,[COMPLETAR: mensaje redactado y validado por psicólogos para avisos prioritarios. Debe incluir el marcador {{RUTAS}}],[COMPLETAR],[COMPLETAR],[COMPLETAR]
-atencion,[COMPLETAR: mensaje redactado y validado por psicólogos para avisos de atención],[COMPLETAR],[COMPLETAR],[COMPLETAR]
+nivel_banda,mensaje,redactado_por,revisado_por,fecha,solo_demostracion
+prioritario,"[MENSAJE FICTICIO DE DEMOSTRACIÓN - NO USAR CON PERSONAS REALES] Me importa cómo estás y quiero acompañarte sin juzgar. Si te parece, puedo quedarme contigo mientras contactamos a alguien de confianza. Si hay peligro inmediato, busca apoyo local con una persona cercana. {{RUTAS}}",Equipo ficticio de demostración,No revisado por profesional,2026-11-25 (fecha ficticia),true
+atencion,"[MENSAJE FICTICIO DE DEMOSTRACIÓN - NO USAR CON PERSONAS REALES] Parece que estás pasando por un momento difícil y quiero escucharte con calma. ¿Te gustaría que conversemos o que busquemos apoyo profesional juntos? No tienes que resolverlo todo ahora.",Equipo ficticio de demostración,No revisado por profesional,2026-11-25 (fecha ficticia),true

@@ -20,16 +20,17 @@ from app.fabrica import RUTAS_DEMO
 from app.plantillas import crear_entorno
 from app.seguridad import Cripto, Sesiones, hash_secreto, verificar_secreto
 from app.servicio import (CredencialesInvalidas, ErrorServicio, NoPermitido, Servicio, SinConsentimiento, _detalle)
+from app.preparar_demo import marcar_modelo_demo, modelo_demo_actualizado
 from src import config as C
 from src.baseline_tfidf import construir_vectorizador
-from src.make_synthetic import generar
+from src.make_synthetic import EJEMPLO_RIESGO_ALTO_ALTERNATIVO, EJEMPLOS_DEMO, generar
 from src.pendientes import PendienteError
 from src.redactor.generar import Redactor
 
 warnings.filterwarnings("ignore")
 SECRETO = "zz_secreto_unico_xyz"
-TEXTO_ALTO = f"[SINTETICO] ruido_001 ruido_002 senal_3_1 senal_3_2 senal_3_0 ruido_005 {SECRETO}"
-TEXTO_BAJO = f"[SINTETICO] ruido_001 ruido_002 ruido_003 ruido_004 ruido_010 {SECRETO}"
+TEXTO_ALTO = f"{EJEMPLOS_DEMO[3]} {SECRETO}"
+TEXTO_BAJO = f"{EJEMPLOS_DEMO[0]} {SECRETO}"
 
 
 def entrenar_modelo_juguete(dir_modelo: Path):
@@ -94,9 +95,8 @@ class TestAjustes(unittest.TestCase):
         aj = Ajustes(modo_demo=False)
         with self.assertRaises(PendienteError) as cm:
             aj.validar_arranque()
-        self.assertIn("umbral_prioritario", str(cm.exception))
-        with self.assertRaises(PendienteError):
-            aj.d("umbral_prioritario")
+        self.assertIn("valores ficticios", str(cm.exception))
+        self.assertTrue(aj.politicas["_solo_demostracion"])
 
     def test_demo_usa_valores_de_juguete(self):
         aj = Ajustes(modo_demo=True)
@@ -107,6 +107,19 @@ class TestAjustes(unittest.TestCase):
         with self.assertRaises(PendienteError):
             crear_enviador("sms")
         self.assertIsInstance(crear_enviador("demo"), EnviadorDemo)
+
+
+class TestModeloDemo(unittest.TestCase):
+    def test_detecta_modelo_faltante_y_marca_modelo_vigente(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            modelo = Path(tmp) / "modelo.joblib"
+            self.assertFalse(modelo_demo_actualizado(tmp))
+            modelo.write_bytes(b"modelo de prueba")
+            self.assertFalse(modelo_demo_actualizado(tmp))
+            marcar_modelo_demo(tmp)
+            self.assertTrue(modelo_demo_actualizado(tmp))
+            modelo.write_bytes(b"modelo reemplazado")
+            self.assertFalse(modelo_demo_actualizado(tmp))
 
 
 class TestReglas(unittest.TestCase):
@@ -122,9 +135,18 @@ class TestReglas(unittest.TestCase):
 class TestClasificador(Base):
     def test_clasifica(self):
         a, b = self.clf.clasificar(TEXTO_ALTO), self.clf.clasificar(TEXTO_BAJO)
+        alternativo = self.clf.clasificar(EJEMPLO_RIESGO_ALTO_ALTERNATIVO)
         self.assertAlmostEqual(sum(a["probs"]), 1.0, places=6)
         self.assertGreater(a["p_alto"], 0.5)
         self.assertLess(b["p_alto"], 0.5)
+        self.assertGreater(alternativo["p_alto"], 0.5)
+
+    def test_ejemplos_sinteticos_legibles_y_sin_duplicados(self):
+        df = generar(n_autores=40)
+        self.assertEqual(set(df["nivel"]), set(C.CLASES))
+        self.assertEqual(df["fuente"].unique().tolist(), ["ejemplo_sintetico"])
+        self.assertFalse(df["texto"].str.contains(r"ruido_|senal_", regex=True).any())
+        self.assertFalse(df["texto"].duplicated().any())
 
     def test_falta_modelo(self):
         with self.assertRaises(FileNotFoundError):

@@ -243,17 +243,16 @@ class TestConfigAudio(unittest.TestCase):
         self.assertNotIn("config/audio.json", res)
         self.assertNotIn("config/consentimiento_audio_v1.md", res)
 
-    def test_habilitado_exige_completar_y_clave(self):
+    def test_habilitado_sigue_bloqueado_sin_contrato_y_clave(self):
         aj = Ajustes(modo_demo=False)
         aj.audio = {**aj.audio, "habilitado": True}
         aj.api_key_asr = ""
         with self.assertRaises(PendienteError) as cm:
             aj.validar_arranque()
         msg = str(cm.exception)
-        for esperado in ["region_proveedor", "contrato_proveedor_firmado", "ASSEMBLYAI_API_KEY", "consentimiento_audio"]:
+        for esperado in ["valores ficticios", "contrato_proveedor_firmado", "ASSEMBLYAI_API_KEY"]:
             self.assertIn(esperado, msg)
-        with self.assertRaises(PendienteError):
-            aj.a("region_proveedor")
+        self.assertEqual(aj.a("region_proveedor"), "us")
 
     def test_demo_usa_valores_de_juguete(self):
         aj = Ajustes(modo_demo=True)

@@ -16,9 +16,12 @@ src/finetune_encoder.py       Afinamiento de BETO / RoBERTa-BNE con pérdida pon
 src/calibrate.py              Escalado de temperatura (ajustado solo en validación) y ECE
 src/thresholds.py             Umbral de "atención prioritaria" fijado en validación
 src/evaluate.py               Métricas por clase, nivel alto, desglose por región y registro, y comparación
-src/make_synthetic.py         Datos sintéticos de juguete, solo para probar el pipeline
+src/make_synthetic.py         Ejemplos ficticios realistas, solo para probar el pipeline
 run_smoke_test.sh             Prueba de punta a punta con datos sintéticos
 ```
+
+`datos/dataset.csv` y `datos/splits/` contienen ejemplos ficticios para pruebas. No son historias de personas reales, datos clínicos ni
+evidencia de que el clasificador detecte riesgo. La base local `datos/app.db` no se reemplaza al regenerar el conjunto de ejemplos.
 
 ## Fase 1: datos
 1. Con el asesor clínico, cerrar la escala y la guía (`docs/guia_anotacion.md`).
@@ -64,7 +67,7 @@ hiperparámetros, parada temprana, temperatura y umbral se eligen siempre en val
 ## Windows (resumen)
 1. Instala Python 3.10+ desde python.org (marca "Add python.exe to PATH").
 2. Descomprime el zip, abre la carpeta y haz doble clic en `instalar_windows.bat` (elige N, C o G cuando pregunte).
-3. Doble clic en `prueba_de_humo.bat` para comprobar que todo funciona con datos sintéticos.
+3. Doble clic en `prueba_de_humo.bat` para comprobar que todo funciona con ejemplos ficticios realistas.
 4. Con tus datos: deja `datos\dataset.csv`, corre `python -m src.data_utils --entrada datos\dataset.csv` y luego `correr_fase2_windows.bat`
    (para afinar BETO/RoBERTa necesitas GPU NVIDIA y haber elegido la opción G).
 Si PowerShell bloquea scripts, usa CMD o `.venv\Scripts\activate.bat` en vez de `Activate.ps1`.
@@ -112,8 +115,9 @@ python -m app.generar_env              # crea .env con claves nuevas (haz copia 
 python -m app.crear_revisor <usuario>  # cuenta del equipo revisor
 uvicorn app.main:app                   # http://127.0.0.1:8000  (en Windows: iniciar_app_windows.bat)
 ```
-Para ver el flujo en modo demo, primero corre la prueba de humo (deja un modelo de juguete en `salidas/baseline`) y escribe un texto
-que contenga `senal_3_1 senal_3_2 senal_3_0` para disparar un aviso prioritario.
+Para ver el flujo en modo demo, primero corre la prueba de humo (deja un modelo de juguete en `salidas/baseline`) y usa los ejemplos
+sin aviso y de riesgo alto que muestra `preparar_demo_windows.bat`/`python -m app.preparar_demo`. Son ficticios y no representan
+una evaluación clínica.
 
 Seguridad incluida: texto cifrado en la base (Fernet), códigos y claves con scrypt, sesiones firmadas y con vencimiento, CSRF en
 formularios, cabeceras de seguridad, auditoría que **no admite texto libre**, retención con purga y revocación que borra los datos.

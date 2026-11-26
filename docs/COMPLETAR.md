@@ -5,8 +5,12 @@ Todo lo pendiente está marcado en el código con `[COMPLETAR ...]`. Para ver qu
 ```
 python -m src.verificar_pendientes
 ```
-Sin `MODO_DEMO=1`, la aplicación **no arranca** mientras quede algo sin completar. Con `MODO_DEMO=1` usa valores
-de juguete (y lo avisa en pantalla) para poder probar el flujo, pero **nunca debe usarse con personas reales**.
+Los archivos de `config/` incluyen actualmente ejemplos ficticios para probar el prototipo. `config/politicas.json` los marca
+con `_solo_demostracion: true`; `python -m src.verificar_pendientes` debe seguir reportándolo hasta que el equipo sustituya y
+valide todos esos valores. Sin `MODO_DEMO=1`, la aplicación **no arranca** mientras estén activos esos valores ficticios o
+queden datos por completar. Con `MODO_DEMO=1` se pueden recorrer los flujos, pero **nunca debe usarse con personas reales**.
+Quitar la marca de demostración no equivale a aprobación: se requiere revisión clínica, jurídica y ética, rutas locales verificadas
+y pruebas del sistema antes de cualquier uso real.
 
 ## 1. Personas y permisos (antes de tocar datos reales)
 | Qué | Quién |
@@ -24,7 +28,7 @@ de juguete (y lo avisa en pantalla) para poder probar el flujo, pero **nunca deb
 | `reglas_decision.json` | `modelo_clasificador` (baseline/beto/roberta), `umbral_prioritario` (de `salidas/<modelo>/umbrales.json`), `umbral_atencion` (o `null`), `confianza_baja_max`, `confianza_media_max` | Técnico + clínico |
 | `reglas_mensaje.json` | `longitud_max_caracteres`, `frases_prohibidas`, `terminos_diagnosticos_prohibidos` | Clínico |
 | `rutas_atencion.csv` | Cada servicio de ayuda con teléfono, horario, fecha y quién lo verificó **en fuente oficial**. El sistema ignora las filas incompletas | Clínico / equipo |
-| `mensajes_respaldo.csv` | Un mensaje por banda (`prioritario`, `atencion`), redactado y revisado por psicólogos. Es lo que se envía si el modelo falla | Clínico |
+| `mensajes_respaldo.csv` | Reemplazar los mensajes ficticios de demostración por textos redactados y revisados por profesionales; conservar el marcador `{{RUTAS}}` en el prioritario | Clínico |
 | `instruccion_sistema.txt` | Lineamientos de tono y contenido para el redactor | Clínico |
 
 ## 3. Datos de entrenamiento

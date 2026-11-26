@@ -3,6 +3,7 @@
 > Este borrador debe ser revisado y ajustado por un psicólogo o psiquiatra **antes** de anotar datos.
 > La escala se inspira en instrumentos de gravedad ordinal (como la C-SSRS), pero **un nivel asignado
 > a un texto no es una evaluación clínica**: es una señal para priorizar atención humana.
+> Los ejemplos incluidos en `datos/` son ficticios y didácticos; no son registros de personas ni etiquetas clínicas validadas.
 
 ## 1. Qué se anota
 Cada texto (publicación, comentario o fragmento aportado) recibe **un nivel de gravedad** de 0 a 3,

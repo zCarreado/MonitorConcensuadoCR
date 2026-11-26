@@ -156,9 +156,8 @@ class TestPendientes(unittest.TestCase):
 
     def test_escanea_plantillas(self):
         res = escanear_proyecto()
-        for f in ["config/reglas_decision.json", "config/politicas.json", "config/rutas_atencion.csv",
-                  "config/mensajes_respaldo.csv", "config/consentimiento_v1.md", "config/instruccion_sistema.txt"]:
-            self.assertIn(f, res)
+        self.assertIn("config/politicas.json", res)
+        self.assertIn("solo_demostracion", [donde for donde, _ in res["config/politicas.json"]])
 
 
 if __name__ == "__main__":

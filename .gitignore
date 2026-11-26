@@ -53,6 +53,10 @@ salidas/*
 # ==============================
 datos/*
 !datos/.gitkeep
+!datos/dataset.csv
+!datos/splits/
+datos/splits/*
+!datos/splits/*.csv
 
 # ==============================
 # Testing y cobertura

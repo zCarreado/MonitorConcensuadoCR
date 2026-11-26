@@ -1,9 +1,13 @@
 # Consentimiento específico para enviar audio
 
-[COMPLETAR: texto redactado con asesoría jurídica y aprobado por el comité de ética. Debe explicar, en lenguaje claro:
-que el audio se envía a un proveedor externo (AssemblyAI) para convertirlo en texto; en qué país se procesa;
-que la voz puede ser un dato sensible; qué se hace con el audio y el texto (se elimina del proveedor apenas se obtiene la
-transcripción y el sistema no guarda el audio); que es opcional y que siempre se puede escribir el texto en su lugar;
-cómo se revoca este consentimiento.]
+> **DOCUMENTO FICTICIO DE DEMOSTRACIÓN. No es un consentimiento legal, no ha sido aprobado por un comité de ética y no debe usarse con personas reales.**
 
-Identificador de esta versión: [COMPLETAR: ej. consentimiento-audio-v1]
+El análisis de audio está desactivado en esta demostración. No adjuntes grabaciones ni información personal.
+
+Como ejemplo de diseño futuro, si se habilitara esta función, el audio podría enviarse a AssemblyAI para transcribirlo. La región `us` del archivo de configuración es solo un valor ilustrativo: no se ha verificado el país de procesamiento, no se ha confirmado un contrato ni una base legal para transferencias internacionales. La voz puede contener datos personales sensibles. El diseño prevé solicitar consentimiento específico y pedir al proveedor que elimine el audio y la transcripción tras procesarlos, pero ese comportamiento no se ha validado con una cuenta real.
+
+La función debe seguir desactivada hasta que el equipo valide al proveedor, la región, el contrato, la seguridad, la eliminación y la base legal con asesoría jurídica y el comité de ética. La persona siempre debe poder optar por escribir en lugar de enviar audio y revocar el consentimiento.
+
+**Este texto es ficticio y no autoriza el tratamiento de grabaciones reales.**
+
+Identificador de esta versión: `consentimiento-audio-demo-ficticio-v1`

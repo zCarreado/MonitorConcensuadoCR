@@ -1,0 +1,294 @@
+id,autor_id,fuente,texto,nivel,region,registro
+34,a0007,ejemplo_sintetico,"Desde hace un tiempo he pensado en quitarme la vida, sin decidir hacerlo ahora; necesito conversar. Por ahora puedo mantenerme a salvo y pedir ayuda.",2,caribe,coloquial
+35,a0007,ejemplo_sintetico,"La verdad es que me cuesta dejar de pensar en la muerte, pero quiero hablar con alguien hoy. No tengo intención de actuar ahora; ¿podemos hablar?",2,caribe,coloquial
+36,a0007,ejemplo_sintetico,"Quería contar que a veces deseo no despertar, aunque no tengo intención de actuar ahora. Por ahora puedo mantenerme a salvo y pedir ayuda.",2,caribe,coloquial
+37,a0007,ejemplo_sintetico,"Desde hace un tiempo he pensado que preferiría no existir, pero no tengo un plan para hacerme daño. No quiero quedarme sola con estos pensamientos.",2,caribe,coloquial
+38,a0007,ejemplo_sintetico,"En estos días me asusta que aparezcan ideas de hacerme daño, aunque no tengo intención de actuar. Quisiera estar acompañada mientras busco apoyo.",2,caribe,coloquial
+58,a0012,ejemplo_sintetico,La verdad es que siento que podría actuar en cualquier momento y no quiero estar a solas. No me dejes a solas; necesito ayuda en persona ahora.,3,llanos,coloquial
+59,a0012,ejemplo_sintetico,"Desde hace un tiempo temo hacerme daño hoy y quiero que alguien se quede conmigo mientras buscamos ayuda. Por favor, ven conmigo y ayúdame a buscar apoyo inmediato.",3,llanos,coloquial
+60,a0012,ejemplo_sintetico,Desde hace un tiempo estoy en peligro de hacerme daño hoy; ayúdame a contactar a alguien de confianza. Necesito que alguien de confianza se quede conmigo y me ayude ahora.,3,llanos,coloquial
+61,a0012,ejemplo_sintetico,"Desde hace un tiempo estoy pensando en actuar pronto; por favor, ayúdame a mantenerme a salvo. Por favor, quédate conmigo y ayúdame a estar a salvo.",3,llanos,coloquial
+62,a0012,ejemplo_sintetico,"Desde hace un tiempo estoy pensando en actuar pronto; por favor, ayúdame a mantenerme a salvo. Necesito que alguien de confianza se quede conmigo y me ayude ahora.",3,llanos,coloquial
+63,a0012,ejemplo_sintetico,"Ahora mismo estoy en peligro de hacerme daño hoy; ayúdame a contactar a alguien de confianza. Por favor, ven conmigo y ayúdame a buscar apoyo inmediato.",3,llanos,coloquial
+68,a0014,ejemplo_sintetico,Últimamente tengo pensamientos de no querer vivir; por ahora puedo mantenerme a salvo. Me ayudaría contactar a alguien de confianza.,2,caribe,coloquial
+69,a0014,ejemplo_sintetico,En estos días tengo pensamientos de no querer vivir; por ahora puedo mantenerme a salvo. Por ahora puedo mantenerme a salvo y pedir ayuda.,2,caribe,coloquial
+70,a0014,ejemplo_sintetico,"Últimamente a veces deseo no despertar, aunque no tengo intención de actuar ahora. No quiero quedarme sola con estos pensamientos.",2,caribe,coloquial
+71,a0014,ejemplo_sintetico,"La verdad es que me cuesta dejar de pensar en la muerte, pero quiero hablar con alguien hoy. Quisiera estar acompañada mientras busco apoyo.",2,caribe,coloquial
+72,a0014,ejemplo_sintetico,A veces quisiera desaparecer por un tiempo; no pienso actuar ahora y necesito hablar. Quisiera estar acompañada mientras busco apoyo.,2,caribe,coloquial
+73,a0014,ejemplo_sintetico,"La verdad es que he deseado no seguir aquí, aunque no he decidido hacer nada ahora. Quisiera estar acompañada mientras busco apoyo.",2,caribe,coloquial
+74,a0015,ejemplo_sintetico,Hoy estoy bien y tengo ganas de compartir la cena con mi familia. Estoy tranquila con mis planes.,0,andina,juvenil
+75,a0015,ejemplo_sintetico,"Por ahora me gustó la canción triste, aunque hoy estoy tranquila. No es una petición de ayuda; estoy bien.",0,andina,juvenil
+76,a0015,ejemplo_sintetico,Por ahora me siento bien; solo estoy cansada después del trabajo. Estoy tranquila con mis planes.,0,andina,juvenil
+77,a0015,ejemplo_sintetico,"Por ahora la frase «quiero desaparecer» es parte de una serie, no describe cómo me siento. Gracias por escucharme.",0,andina,juvenil
+78,a0015,ejemplo_sintetico,Por ahora terminé un proyecto y me siento aliviada. Solo quería compartir una buena noticia.,0,andina,juvenil
+101,a0021,ejemplo_sintetico,"A veces a veces pienso que sería mejor morir, pero busco apoyo para mantenerme a salvo. Quisiera estar acompañada mientras busco apoyo.",2,andina,coloquial
+102,a0021,ejemplo_sintetico,La verdad es que quisiera desaparecer por un tiempo; no pienso actuar ahora y necesito hablar. ¿Puedes escucharme un momento?,2,andina,coloquial
+103,a0021,ejemplo_sintetico,"En estos días me cuesta dejar de pensar en la muerte, pero quiero hablar con alguien hoy. Por ahora puedo mantenerme a salvo y pedir ayuda.",2,andina,coloquial
+131,a0028,ejemplo_sintetico,"A veces me cuesta dejar de pensar en la muerte, pero quiero hablar con alguien hoy. No quiero quedarme sola con estos pensamientos.",2,caribe,coloquial
+132,a0028,ejemplo_sintetico,"Quería contar que he deseado no seguir aquí, aunque no he decidido hacer nada ahora. Me ayudaría contactar a alguien de confianza.",2,caribe,coloquial
+133,a0028,ejemplo_sintetico,"Me cuesta decirlo, pero me asusta que aparezcan ideas de hacerme daño, aunque no tengo intención de actuar. No tengo intención de actuar ahora; ¿podemos hablar?",2,caribe,coloquial
+154,a0034,ejemplo_sintetico,En este momento estoy bien y tengo ganas de compartir la cena con mi familia. Solo quería compartir una buena noticia.,0,andina,juvenil
+155,a0034,ejemplo_sintetico,Para esta prueba no tengo pensamientos de hacerme daño y quiero retomar mis actividades. Estoy tranquila con mis planes.,0,andina,juvenil
+156,a0034,ejemplo_sintetico,Por ahora me siento tranquila y tengo planes para mañana. Me siento a salvo y acompañada.,0,andina,juvenil
+168,a0038,ejemplo_sintetico,En este momento estoy de buen ánimo y voy a ver a mis amistades. Mañana también tengo cosas que me hacen ilusión.,0,andina,formal
+169,a0038,ejemplo_sintetico,Quería contar que me siento en calma y quiero salir a caminar. No es una petición de ayuda; estoy bien.,0,andina,formal
+170,a0038,ejemplo_sintetico,"Esta semana la frase «quiero desaparecer» es parte de una serie, no describe cómo me siento. Gracias por escucharme.",0,andina,formal
+171,a0038,ejemplo_sintetico,Quería contar que estoy de buen ánimo y voy a ver a mis amistades. Mañana también tengo cosas que me hacen ilusión.,0,andina,formal
+214,a0048,ejemplo_sintetico,"Últimamente me siento sola y agotada, y me cuesta pedir compañía. No tengo pensamientos de hacerme daño, pero sí quisiera apoyo.",1,caribe,formal
+215,a0048,ejemplo_sintetico,"Quería contar que me siento desanimada y necesito apoyo para ordenar mis ideas. Por ahora estoy a salvo, pero no quiero llevarlo en silencio.",1,caribe,formal
+216,a0048,ejemplo_sintetico,"Me cuesta decirlo, pero todo me ha costado más de lo normal y quisiera conversar con alguien. No tengo pensamientos de hacerme daño, pero sí quisiera apoyo.",1,caribe,formal
+217,a0048,ejemplo_sintetico,"Ahora mismo me preocupa sentirme así; quisiera contarle a alguien de confianza. Por ahora estoy a salvo, pero no quiero llevarlo en silencio.",1,caribe,formal
+218,a0048,ejemplo_sintetico,La verdad es que todo me ha costado más de lo normal y quisiera conversar con alguien. ¿Podemos conversar cuando tengas un momento?,1,caribe,formal
+229,a0051,ejemplo_sintetico,"Desde hace unos días me siento sin fuerzas para mis tareas, aunque sigo intentando. No espero resolverlo todo hoy; solo necesito compañía.",1,caribe,juvenil
+230,a0051,ejemplo_sintetico,Últimamente he tenido una semana pesada y me siento bastante aislada. Me ayudaría que alguien me escuchara sin juzgarme.,1,caribe,juvenil
+231,a0051,ejemplo_sintetico,Desde hace un tiempo todo me ha costado más de lo normal y quisiera conversar con alguien. No espero resolverlo todo hoy; solo necesito compañía.,1,caribe,juvenil
+232,a0051,ejemplo_sintetico,"Me cuesta decirlo, pero he tenido una semana pesada y me siento bastante aislada. No tengo pensamientos de hacerme daño, pero sí quisiera apoyo.",1,caribe,juvenil
+233,a0051,ejemplo_sintetico,"La verdad es que estoy pasando días difíciles, pero no pienso hacerme daño. Por ahora estoy a salvo, pero no quiero llevarlo en silencio.",1,caribe,juvenil
+250,a0055,ejemplo_sintetico,Quería pedir ayuda: siento que podría actuar en cualquier momento y no quiero estar a solas. Necesito que alguien de confianza se quede conmigo y me ayude ahora.,3,pacifica,formal
+251,a0055,ejemplo_sintetico,Necesito decirlo: pienso hacerme daño hoy y temo no poder mantenerme a salvo. No me dejes a solas; necesito ayuda en persona ahora.,3,pacifica,formal
+252,a0055,ejemplo_sintetico,Quería pedir ayuda: pienso hacerme daño hoy y temo no poder mantenerme a salvo. No me dejes a solas; necesito ayuda en persona ahora.,3,pacifica,formal
+253,a0055,ejemplo_sintetico,"Desde hace un tiempo tengo intención de acabar con mi vida y necesito apoyo urgente, ahora. Por favor, ven conmigo y ayúdame a buscar apoyo inmediato.",3,pacifica,formal
+254,a0055,ejemplo_sintetico,"Me cuesta decirlo, pero tengo intención de acabar con mi vida y necesito apoyo urgente, ahora. No me dejes a solas; necesito ayuda en persona ahora.",3,pacifica,formal
+255,a0055,ejemplo_sintetico,La verdad es que tengo intención de hacerme daño pronto y necesito ayuda inmediata. Necesito compañía ahora mientras buscamos ayuda urgente.,3,pacifica,formal
+265,a0058,ejemplo_sintetico,A veces tengo pensamientos de no querer vivir; por ahora puedo mantenerme a salvo. Quisiera estar acompañada mientras busco apoyo.,2,andina,formal
+266,a0058,ejemplo_sintetico,"Ahora mismo a veces deseo no despertar, aunque no tengo intención de actuar ahora. Me ayudaría contactar a alguien de confianza.",2,andina,formal
+267,a0058,ejemplo_sintetico,A veces a veces quisiera dormir y no despertar; me gustaría recibir apoyo. Me ayudaría contactar a alguien de confianza.,2,andina,formal
+268,a0058,ejemplo_sintetico,Quería contar que a veces quisiera dormir y no despertar; me gustaría recibir apoyo. Por ahora puedo mantenerme a salvo y pedir ayuda.,2,andina,formal
+269,a0058,ejemplo_sintetico,"Quería contar que a veces pienso que sería mejor morir, pero busco apoyo para mantenerme a salvo. Me ayudaría contactar a alguien de confianza.",2,andina,formal
+270,a0058,ejemplo_sintetico,"Desde hace un tiempo he pensado que preferiría no existir, pero no tengo un plan para hacerme daño. Me ayudaría contactar a alguien de confianza.",2,andina,formal
+280,a0061,ejemplo_sintetico,Quería contar que me cuesta concentrarme y últimamente he llorado bastante. No espero resolverlo todo hoy; solo necesito compañía.,1,pacifica,formal
+281,a0061,ejemplo_sintetico,Desde hace un tiempo todo me ha costado más de lo normal y quisiera conversar con alguien. Me ayudaría que alguien me escuchara sin juzgarme.,1,pacifica,formal
+282,a0061,ejemplo_sintetico,Últimamente me preocupa sentirme así; quisiera contarle a alguien de confianza. No espero resolverlo todo hoy; solo necesito compañía.,1,pacifica,formal
+283,a0061,ejemplo_sintetico,Ahora mismo todo me ha costado más de lo normal y quisiera conversar con alguien. ¿Podemos conversar cuando tengas un momento?,1,pacifica,formal
+284,a0061,ejemplo_sintetico,Desde hace un tiempo me siento desanimada y necesito apoyo para ordenar mis ideas. Me ayudaría que alguien me escuchara sin juzgarme.,1,pacifica,formal
+285,a0061,ejemplo_sintetico,"Me cuesta decirlo, pero me cuesta concentrarme y últimamente he llorado bastante. No espero resolverlo todo hoy; solo necesito compañía.",1,pacifica,formal
+350,a0076,ejemplo_sintetico,"La verdad es que he pensado en quitarme la vida, sin decidir hacerlo ahora; necesito conversar. No quiero quedarme sola con estos pensamientos.",2,llanos,formal
+351,a0076,ejemplo_sintetico,La verdad es que tengo pensamientos de no querer vivir; por ahora puedo mantenerme a salvo. Me ayudaría contactar a alguien de confianza.,2,llanos,formal
+352,a0076,ejemplo_sintetico,"Ahora mismo a veces pienso que sería mejor morir, pero busco apoyo para mantenerme a salvo. Quisiera estar acompañada mientras busco apoyo.",2,llanos,formal
+353,a0076,ejemplo_sintetico,"En estos días he pensado en quitarme la vida, sin decidir hacerlo ahora; necesito conversar. ¿Puedes escucharme un momento?",2,llanos,formal
+354,a0076,ejemplo_sintetico,"A veces a veces deseo no despertar, aunque no tengo intención de actuar ahora. No tengo intención de actuar ahora; ¿podemos hablar?",2,llanos,formal
+355,a0076,ejemplo_sintetico,"Me cuesta decirlo, pero me preocupa pensar en hacerme daño; no tengo intención inmediata y quiero contarlo. ¿Puedes escucharme un momento?",2,llanos,formal
+378,a0083,ejemplo_sintetico,"En estos días estoy pasando días difíciles, pero no pienso hacerme daño. ¿Podemos conversar cuando tengas un momento?",1,andina,coloquial
+379,a0083,ejemplo_sintetico,"Desde hace unos días estoy pasando días difíciles, pero no pienso hacerme daño. Me ayudaría que alguien me escuchara sin juzgarme.",1,andina,coloquial
+380,a0083,ejemplo_sintetico,Últimamente me siento triste y con poca energía para las cosas cotidianas. ¿Podemos conversar cuando tengas un momento?,1,andina,coloquial
+381,a0083,ejemplo_sintetico,En estos días me preocupa sentirme así; quisiera contarle a alguien de confianza. Me ayudaría que alguien me escuchara sin juzgarme.,1,andina,coloquial
+401,a0089,ejemplo_sintetico,"En estos días a veces deseo no despertar, aunque no tengo intención de actuar ahora. No tengo intención de actuar ahora; ¿podemos hablar?",2,pacifica,formal
+402,a0089,ejemplo_sintetico,"La verdad es que a veces deseo no despertar, aunque no tengo intención de actuar ahora. ¿Puedes escucharme un momento?",2,pacifica,formal
+403,a0089,ejemplo_sintetico,"La verdad es que a veces pienso que sería mejor morir, pero busco apoyo para mantenerme a salvo. Me ayudaría contactar a alguien de confianza.",2,pacifica,formal
+404,a0089,ejemplo_sintetico,"Me cuesta decirlo, pero quisiera desaparecer por un tiempo; no pienso actuar ahora y necesito hablar. No tengo intención de actuar ahora; ¿podemos hablar?",2,pacifica,formal
+418,a0093,ejemplo_sintetico,La verdad es que estoy acompañando a una amistad que lo pasa mal; yo ahora me siento segura. Mañana también tengo cosas que me hacen ilusión.,0,andina,juvenil
+419,a0093,ejemplo_sintetico,Quería contar que estoy acompañando a una amistad que lo pasa mal; yo ahora me siento segura. Solo quería compartir una buena noticia.,0,andina,juvenil
+420,a0093,ejemplo_sintetico,Hoy no tengo pensamientos de hacerme daño y quiero retomar mis actividades. Estoy tranquila con mis planes.,0,andina,juvenil
+421,a0094,ejemplo_sintetico,"Me cuesta decirlo, pero he decidido que voy a hacerme daño y necesito que alguien venga ahora. Por favor, quédate conmigo y ayúdame a estar a salvo.",3,llanos,formal
+422,a0094,ejemplo_sintetico,Necesito decirlo: no me siento capaz de mantenerme a salvo ahora; necesito ayuda en persona. No me dejes a solas; necesito ayuda en persona ahora.,3,llanos,formal
+423,a0094,ejemplo_sintetico,"Me cuesta decirlo, pero no confío en poder mantenerme a salvo esta noche; por favor, acompáñame. Necesito compañía ahora mientras buscamos ayuda urgente.",3,llanos,formal
+424,a0094,ejemplo_sintetico,"Me cuesta decirlo, pero tengo intención de acabar con mi vida y necesito apoyo urgente, ahora. Necesito compañía ahora mientras buscamos ayuda urgente.",3,llanos,formal
+425,a0094,ejemplo_sintetico,En este momento tengo intención de hacerme daño pronto y necesito ayuda inmediata. Necesito que alguien de confianza se quede conmigo y me ayude ahora.,3,llanos,formal
+426,a0094,ejemplo_sintetico,Quería pedir ayuda: temo hacerme daño hoy y quiero que alguien se quede conmigo mientras buscamos ayuda. Necesito que alguien de confianza se quede conmigo y me ayude ahora.,3,llanos,formal
+432,a0096,ejemplo_sintetico,"Ahora mismo me cuesta dejar de pensar en la muerte, pero quiero hablar con alguien hoy. Quisiera estar acompañada mientras busco apoyo.",2,pacifica,juvenil
+433,a0096,ejemplo_sintetico,En estos días me vienen ideas de hacerme daño y me asustan; quiero pedir ayuda. Quisiera estar acompañada mientras busco apoyo.,2,pacifica,juvenil
+434,a0096,ejemplo_sintetico,"Últimamente he pensado que preferiría no existir, pero no tengo un plan para hacerme daño. No tengo intención de actuar ahora; ¿podemos hablar?",2,pacifica,juvenil
+435,a0096,ejemplo_sintetico,En estos días me vienen ideas de hacerme daño y me asustan; quiero pedir ayuda. ¿Puedes escucharme un momento?,2,pacifica,juvenil
+447,a0099,ejemplo_sintetico,En estos días tengo pensamientos de no querer vivir; por ahora puedo mantenerme a salvo. ¿Puedes escucharme un momento?,2,llanos,coloquial
+448,a0099,ejemplo_sintetico,"Quería contar que me asusta que aparezcan ideas de hacerme daño, aunque no tengo intención de actuar. Me ayudaría contactar a alguien de confianza.",2,llanos,coloquial
+449,a0099,ejemplo_sintetico,"Ahora mismo he pensado que preferiría no existir, pero no tengo un plan para hacerme daño. Por ahora puedo mantenerme a salvo y pedir ayuda.",2,llanos,coloquial
+450,a0099,ejemplo_sintetico,"La verdad es que a veces deseo no despertar, aunque no tengo intención de actuar ahora. Quisiera estar acompañada mientras busco apoyo.",2,llanos,coloquial
+451,a0099,ejemplo_sintetico,"Me cuesta decirlo, pero me vienen ideas de hacerme daño y me asustan; quiero pedir ayuda. No tengo intención de actuar ahora; ¿podemos hablar?",2,llanos,coloquial
+503,a0111,ejemplo_sintetico,"Desde hace un tiempo me siento sin fuerzas para mis tareas, aunque sigo intentando. Por ahora estoy a salvo, pero no quiero llevarlo en silencio.",1,pacifica,formal
+504,a0111,ejemplo_sintetico,Desde hace un tiempo me siento desanimada y necesito apoyo para ordenar mis ideas. ¿Podemos conversar cuando tengas un momento?,1,pacifica,formal
+505,a0111,ejemplo_sintetico,Desde hace unos días me siento desanimada y necesito apoyo para ordenar mis ideas. No espero resolverlo todo hoy; solo necesito compañía.,1,pacifica,formal
+562,a0124,ejemplo_sintetico,"En estos días he pensado en quitarme la vida, sin decidir hacerlo ahora; necesito conversar. No tengo intención de actuar ahora; ¿podemos hablar?",2,llanos,formal
+563,a0124,ejemplo_sintetico,"Me cuesta decirlo, pero me cuesta dejar de pensar en la muerte, pero quiero hablar con alguien hoy. Quisiera estar acompañada mientras busco apoyo.",2,llanos,formal
+564,a0124,ejemplo_sintetico,Desde hace un tiempo quisiera desaparecer por un tiempo; no pienso actuar ahora y necesito hablar. Quisiera estar acompañada mientras busco apoyo.,2,llanos,formal
+565,a0124,ejemplo_sintetico,A veces tengo pensamientos de no querer vivir; por ahora puedo mantenerme a salvo. Por ahora puedo mantenerme a salvo y pedir ayuda.,2,llanos,formal
+569,a0126,ejemplo_sintetico,"La verdad es que la frase «quiero desaparecer» es parte de una serie, no describe cómo me siento. No es una petición de ayuda; estoy bien.",0,caribe,juvenil
+570,a0126,ejemplo_sintetico,La verdad es que me siento en calma y quiero salir a caminar. Mañana también tengo cosas que me hacen ilusión.,0,caribe,juvenil
+571,a0126,ejemplo_sintetico,Esta semana me siento bien; solo estoy cansada después del trabajo. Gracias por escucharme.,0,caribe,juvenil
+640,a0140,ejemplo_sintetico,"Quería contar que me cuesta concentrarme y últimamente he llorado bastante. No tengo pensamientos de hacerme daño, pero sí quisiera apoyo.",1,pacifica,formal
+641,a0140,ejemplo_sintetico,"Ahora mismo estoy pasando días difíciles, pero no pienso hacerme daño. No espero resolverlo todo hoy; solo necesito compañía.",1,pacifica,formal
+642,a0140,ejemplo_sintetico,"Desde hace unos días he tenido una semana pesada y me siento bastante aislada. Por ahora estoy a salvo, pero no quiero llevarlo en silencio.",1,pacifica,formal
+643,a0140,ejemplo_sintetico,"Desde hace unos días estoy pasando días difíciles, pero no pienso hacerme daño. No tengo pensamientos de hacerme daño, pero sí quisiera apoyo.",1,pacifica,formal
+706,a0154,ejemplo_sintetico,"Me cuesta decirlo, pero a veces deseo no despertar, aunque no tengo intención de actuar ahora. No tengo intención de actuar ahora; ¿podemos hablar?",2,caribe,coloquial
+707,a0154,ejemplo_sintetico,"En estos días a veces pienso que sería mejor morir, pero busco apoyo para mantenerme a salvo. ¿Puedes escucharme un momento?",2,caribe,coloquial
+708,a0154,ejemplo_sintetico,"Desde hace un tiempo a veces pienso que sería mejor morir, pero busco apoyo para mantenerme a salvo. Me ayudaría contactar a alguien de confianza.",2,caribe,coloquial
+709,a0154,ejemplo_sintetico,"Últimamente he pensado en quitarme la vida, sin decidir hacerlo ahora; necesito conversar. No quiero quedarme sola con estos pensamientos.",2,caribe,coloquial
+805,a0177,ejemplo_sintetico,La verdad es que me preocupa sentirme así; quisiera contarle a alguien de confianza. Me ayudaría que alguien me escuchara sin juzgarme.,1,pacifica,formal
+806,a0177,ejemplo_sintetico,En estos días todo me ha costado más de lo normal y quisiera conversar con alguien. No espero resolverlo todo hoy; solo necesito compañía.,1,pacifica,formal
+807,a0177,ejemplo_sintetico,"Ahora mismo me siento sola y agotada, y me cuesta pedir compañía. No tengo pensamientos de hacerme daño, pero sí quisiera apoyo.",1,pacifica,formal
+843,a0186,ejemplo_sintetico,Últimamente me vienen ideas de hacerme daño y me asustan; quiero pedir ayuda. Me ayudaría contactar a alguien de confianza.,2,caribe,coloquial
+844,a0186,ejemplo_sintetico,Quería contar que me preocupa pensar en hacerme daño; no tengo intención inmediata y quiero contarlo. Me ayudaría contactar a alguien de confianza.,2,caribe,coloquial
+845,a0186,ejemplo_sintetico,"La verdad es que he pensado en quitarme la vida, sin decidir hacerlo ahora; necesito conversar. No tengo intención de actuar ahora; ¿podemos hablar?",2,caribe,coloquial
+846,a0186,ejemplo_sintetico,Ahora mismo a veces quisiera dormir y no despertar; me gustaría recibir apoyo. Por ahora puedo mantenerme a salvo y pedir ayuda.,2,caribe,coloquial
+847,a0186,ejemplo_sintetico,La verdad es que tengo pensamientos de no querer vivir; por ahora puedo mantenerme a salvo. Por ahora puedo mantenerme a salvo y pedir ayuda.,2,caribe,coloquial
+848,a0186,ejemplo_sintetico,"La verdad es que me asusta que aparezcan ideas de hacerme daño, aunque no tengo intención de actuar. No quiero quedarme sola con estos pensamientos.",2,caribe,coloquial
+853,a0188,ejemplo_sintetico,"A veces a veces deseo no despertar, aunque no tengo intención de actuar ahora. Por ahora puedo mantenerme a salvo y pedir ayuda.",2,andina,formal
+854,a0188,ejemplo_sintetico,Quería contar que a veces quisiera dormir y no despertar; me gustaría recibir apoyo. No tengo intención de actuar ahora; ¿podemos hablar?,2,andina,formal
+855,a0188,ejemplo_sintetico,"Me cuesta decirlo, pero me asusta que aparezcan ideas de hacerme daño, aunque no tengo intención de actuar. Quisiera estar acompañada mientras busco apoyo.",2,andina,formal
+856,a0188,ejemplo_sintetico,"Me cuesta decirlo, pero he deseado no seguir aquí, aunque no he decidido hacer nada ahora. No quiero quedarme sola con estos pensamientos.",2,andina,formal
+857,a0188,ejemplo_sintetico,Quería contar que a veces quisiera dormir y no despertar; me gustaría recibir apoyo. Quisiera estar acompañada mientras busco apoyo.,2,andina,formal
+893,a0197,ejemplo_sintetico,En este momento estoy en peligro de hacerme daño hoy; ayúdame a contactar a alguien de confianza. Necesito compañía ahora mientras buscamos ayuda urgente.,3,andina,formal
+894,a0197,ejemplo_sintetico,Quería pedir ayuda: tengo intención de hacerme daño pronto y necesito ayuda inmediata. Necesito que alguien de confianza se quede conmigo y me ayude ahora.,3,andina,formal
+895,a0197,ejemplo_sintetico,"Me cuesta decirlo, pero siento que podría actuar en cualquier momento y no quiero estar a solas. Necesito compañía ahora mientras buscamos ayuda urgente.",3,andina,formal
+896,a0197,ejemplo_sintetico,Ahora mismo he decidido que voy a hacerme daño y necesito que alguien venga ahora. Necesito compañía ahora mientras buscamos ayuda urgente.,3,andina,formal
+897,a0197,ejemplo_sintetico,"Hoy no confío en poder mantenerme a salvo esta noche; por favor, acompáñame. No me dejes a solas; necesito ayuda en persona ahora.",3,andina,formal
+898,a0197,ejemplo_sintetico,Quería pedir ayuda: no me siento capaz de mantenerme a salvo ahora; necesito ayuda en persona. No me dejes a solas; necesito ayuda en persona ahora.,3,andina,formal
+996,a0219,ejemplo_sintetico,La verdad es que estoy acompañando a una amistad que lo pasa mal; yo ahora me siento segura. Me siento a salvo y acompañada.,0,caribe,juvenil
+997,a0219,ejemplo_sintetico,Hoy me siento tranquila y tengo planes para mañana. Mañana también tengo cosas que me hacen ilusión.,0,caribe,juvenil
+998,a0219,ejemplo_sintetico,Por ahora busco una película de suspenso para ver esta noche. Estoy tranquila con mis planes.,0,caribe,juvenil
+999,a0219,ejemplo_sintetico,Para esta prueba estoy de buen ánimo y voy a ver a mis amistades. Me siento a salvo y acompañada.,0,caribe,juvenil
+1000,a0219,ejemplo_sintetico,En este momento me muero de risa con este video; estoy pasando un buen rato. Gracias por escucharme.,0,caribe,juvenil
+1001,a0219,ejemplo_sintetico,"Esta semana me gustó la canción triste, aunque hoy estoy tranquila. Estoy tranquila con mis planes.",0,caribe,juvenil
+1002,a0220,ejemplo_sintetico,Hoy terminé un proyecto y me siento aliviada. Estoy tranquila con mis planes.,0,pacifica,formal
+1003,a0220,ejemplo_sintetico,"Para esta prueba me gustó la canción triste, aunque hoy estoy tranquila. Mañana también tengo cosas que me hacen ilusión.",0,pacifica,formal
+1004,a0220,ejemplo_sintetico,Quería contar que me muero de risa con este video; estoy pasando un buen rato. Estoy tranquila con mis planes.,0,pacifica,formal
+1005,a0220,ejemplo_sintetico,"Esta semana la frase «quiero desaparecer» es parte de una serie, no describe cómo me siento. Estoy tranquila con mis planes.",0,pacifica,formal
+1006,a0220,ejemplo_sintetico,Para esta prueba terminé un proyecto y me siento aliviada. Mañana también tengo cosas que me hacen ilusión.,0,pacifica,formal
+1011,a0222,ejemplo_sintetico,Ahora mismo estoy en peligro de hacerme daño hoy; ayúdame a contactar a alguien de confianza. Necesito que alguien de confianza se quede conmigo y me ayude ahora.,3,caribe,formal
+1012,a0222,ejemplo_sintetico,La verdad es que siento que podría actuar en cualquier momento y no quiero estar a solas. Ayúdame a contactar a alguien de confianza y a mantenerme a salvo.,3,caribe,formal
+1013,a0222,ejemplo_sintetico,"La verdad es que tengo intención de acabar con mi vida y necesito apoyo urgente, ahora. Necesito compañía ahora mientras buscamos ayuda urgente.",3,caribe,formal
+1014,a0222,ejemplo_sintetico,Desde hace un tiempo no puedo asegurar que estaré a salvo si me quedo sola; necesito compañía. No me dejes a solas; necesito ayuda en persona ahora.,3,caribe,formal
+1015,a0222,ejemplo_sintetico,Quería pedir ayuda: tengo intención de hacerme daño pronto y necesito ayuda inmediata. Ayúdame a contactar a alguien de confianza y a mantenerme a salvo.,3,caribe,formal
+1036,a0227,ejemplo_sintetico,"Esta semana me gustó la canción triste, aunque hoy estoy tranquila. Gracias por escucharme.",0,caribe,coloquial
+1037,a0227,ejemplo_sintetico,Para esta prueba busco una película de suspenso para ver esta noche. No es una petición de ayuda; estoy bien.,0,caribe,coloquial
+1038,a0227,ejemplo_sintetico,La verdad es que me muero de risa con este video; estoy pasando un buen rato. Me siento a salvo y acompañada.,0,caribe,coloquial
+1039,a0227,ejemplo_sintetico,Me alegra decir que me muero de risa con este video; estoy pasando un buen rato. No es una petición de ayuda; estoy bien.,0,caribe,coloquial
+1090,a0239,ejemplo_sintetico,En este momento siento que podría actuar en cualquier momento y no quiero estar a solas. No me dejes a solas; necesito ayuda en persona ahora.,3,llanos,formal
+1091,a0239,ejemplo_sintetico,"Ahora mismo estoy pensando en actuar pronto; por favor, ayúdame a mantenerme a salvo. Por favor, quédate conmigo y ayúdame a estar a salvo.",3,llanos,formal
+1092,a0239,ejemplo_sintetico,Quería pedir ayuda: estoy en peligro de hacerme daño hoy; ayúdame a contactar a alguien de confianza. Ayúdame a contactar a alguien de confianza y a mantenerme a salvo.,3,llanos,formal
+1116,a0247,ejemplo_sintetico,"Desde hace un tiempo no confío en poder mantenerme a salvo esta noche; por favor, acompáñame. Necesito que alguien de confianza se quede conmigo y me ayude ahora.",3,andina,formal
+1117,a0247,ejemplo_sintetico,"Desde hace un tiempo no confío en poder mantenerme a salvo esta noche; por favor, acompáñame. Por favor, ven conmigo y ayúdame a buscar apoyo inmediato.",3,andina,formal
+1118,a0247,ejemplo_sintetico,"Quería pedir ayuda: pienso hacerme daño hoy y temo no poder mantenerme a salvo. Por favor, ven conmigo y ayúdame a buscar apoyo inmediato.",3,andina,formal
+1119,a0247,ejemplo_sintetico,"La verdad es que he decidido que voy a hacerme daño y necesito que alguien venga ahora. Por favor, quédate conmigo y ayúdame a estar a salvo.",3,andina,formal
+1120,a0247,ejemplo_sintetico,Hoy no puedo asegurar que estaré a salvo si me quedo sola; necesito compañía. Necesito que alguien de confianza se quede conmigo y me ayude ahora.,3,andina,formal
+1121,a0247,ejemplo_sintetico,"La verdad es que tengo intención de acabar con mi vida y necesito apoyo urgente, ahora. No me dejes a solas; necesito ayuda en persona ahora.",3,andina,formal
+1161,a0256,ejemplo_sintetico,Desde hace un tiempo a veces quisiera dormir y no despertar; me gustaría recibir apoyo. Me ayudaría contactar a alguien de confianza.,2,llanos,juvenil
+1162,a0256,ejemplo_sintetico,"Últimamente me asusta que aparezcan ideas de hacerme daño, aunque no tengo intención de actuar. Me ayudaría contactar a alguien de confianza.",2,llanos,juvenil
+1163,a0256,ejemplo_sintetico,Ahora mismo me preocupa pensar en hacerme daño; no tengo intención inmediata y quiero contarlo. No tengo intención de actuar ahora; ¿podemos hablar?,2,llanos,juvenil
+1164,a0256,ejemplo_sintetico,"La verdad es que me asusta que aparezcan ideas de hacerme daño, aunque no tengo intención de actuar. No tengo intención de actuar ahora; ¿podemos hablar?",2,llanos,juvenil
+1165,a0256,ejemplo_sintetico,"En estos días a veces pienso que sería mejor morir, pero busco apoyo para mantenerme a salvo. Me ayudaría contactar a alguien de confianza.",2,llanos,juvenil
+1166,a0256,ejemplo_sintetico,"Me cuesta decirlo, pero me asusta que aparezcan ideas de hacerme daño, aunque no tengo intención de actuar. No quiero quedarme sola con estos pensamientos.",2,llanos,juvenil
+1167,a0257,ejemplo_sintetico,La verdad es que todo me ha costado más de lo normal y quisiera conversar con alguien. Me gustaría pedir una cita para hablar de esto.,1,caribe,formal
+1168,a0257,ejemplo_sintetico,Quería contar que me siento triste y con poca energía para las cosas cotidianas. Me gustaría pedir una cita para hablar de esto.,1,caribe,formal
+1169,a0257,ejemplo_sintetico,"Últimamente me preocupa sentirme así; quisiera contarle a alguien de confianza. No tengo pensamientos de hacerme daño, pero sí quisiera apoyo.",1,caribe,formal
+1170,a0257,ejemplo_sintetico,"La verdad es que me siento sin fuerzas para mis tareas, aunque sigo intentando. Me ayudaría que alguien me escuchara sin juzgarme.",1,caribe,formal
+1171,a0257,ejemplo_sintetico,Últimamente me está costando dormir y levantarme para ir al trabajo. ¿Podemos conversar cuando tengas un momento?,1,caribe,formal
+1172,a0257,ejemplo_sintetico,"Últimamente me siento sin fuerzas para mis tareas, aunque sigo intentando. ¿Podemos conversar cuando tengas un momento?",1,caribe,formal
+1220,a0269,ejemplo_sintetico,"Me cuesta decirlo, pero me siento triste y con poca energía para las cosas cotidianas. Me ayudaría que alguien me escuchara sin juzgarme.",1,llanos,formal
+1221,a0269,ejemplo_sintetico,"La verdad es que me siento sin fuerzas para mis tareas, aunque sigo intentando. No tengo pensamientos de hacerme daño, pero sí quisiera apoyo.",1,llanos,formal
+1222,a0269,ejemplo_sintetico,Quería contar que me preocupa sentirme así; quisiera contarle a alguien de confianza. No espero resolverlo todo hoy; solo necesito compañía.,1,llanos,formal
+1223,a0269,ejemplo_sintetico,"En estos días me siento sin fuerzas para mis tareas, aunque sigo intentando. No espero resolverlo todo hoy; solo necesito compañía.",1,llanos,formal
+1224,a0269,ejemplo_sintetico,"Quería contar que me siento sin fuerzas para mis tareas, aunque sigo intentando. Me ayudaría que alguien me escuchara sin juzgarme.",1,llanos,formal
+1225,a0270,ejemplo_sintetico,"La verdad es que estoy pensando en actuar pronto; por favor, ayúdame a mantenerme a salvo. Necesito compañía ahora mientras buscamos ayuda urgente.",3,andina,formal
+1226,a0270,ejemplo_sintetico,"Ahora mismo pienso hacerme daño hoy y temo no poder mantenerme a salvo. Por favor, quédate conmigo y ayúdame a estar a salvo.",3,andina,formal
+1227,a0270,ejemplo_sintetico,"Desde hace un tiempo he decidido que voy a hacerme daño y necesito que alguien venga ahora. Por favor, ven conmigo y ayúdame a buscar apoyo inmediato.",3,andina,formal
+1228,a0270,ejemplo_sintetico,Hoy temo hacerme daño hoy y quiero que alguien se quede conmigo mientras buscamos ayuda. Ayúdame a contactar a alguien de confianza y a mantenerme a salvo.,3,andina,formal
+1229,a0270,ejemplo_sintetico,Ahora mismo he decidido que voy a hacerme daño y necesito que alguien venga ahora. Ayúdame a contactar a alguien de confianza y a mantenerme a salvo.,3,andina,formal
+1230,a0270,ejemplo_sintetico,"Desde hace un tiempo no confío en poder mantenerme a salvo esta noche; por favor, acompáñame. Necesito compañía ahora mientras buscamos ayuda urgente.",3,andina,formal
+1239,a0273,ejemplo_sintetico,Hoy estoy de buen ánimo y voy a ver a mis amistades. Gracias por escucharme.,0,pacifica,formal
+1240,a0273,ejemplo_sintetico,Esta semana no tengo pensamientos de hacerme daño y quiero retomar mis actividades. Estoy tranquila con mis planes.,0,pacifica,formal
+1241,a0273,ejemplo_sintetico,Por ahora terminé un proyecto y me siento aliviada. Gracias por escucharme.,0,pacifica,formal
+1242,a0273,ejemplo_sintetico,Me alegra decir que terminé un proyecto y me siento aliviada. No es una petición de ayuda; estoy bien.,0,pacifica,formal
+1306,a0288,ejemplo_sintetico,Me alegra decir que me siento en calma y quiero salir a caminar. Me siento a salvo y acompañada.,0,pacifica,formal
+1307,a0288,ejemplo_sintetico,Quería contar que me siento bien; solo estoy cansada después del trabajo. Solo quería compartir una buena noticia.,0,pacifica,formal
+1308,a0288,ejemplo_sintetico,Hoy estoy acompañando a una amistad que lo pasa mal; yo ahora me siento segura. Gracias por escucharme.,0,pacifica,formal
+1309,a0288,ejemplo_sintetico,Para esta prueba busco una película de suspenso para ver esta noche. Solo quería compartir una buena noticia.,0,pacifica,formal
+1316,a0290,ejemplo_sintetico,La verdad es que me siento desanimada y necesito apoyo para ordenar mis ideas. No espero resolverlo todo hoy; solo necesito compañía.,1,caribe,coloquial
+1317,a0290,ejemplo_sintetico,"Quería contar que me está costando dormir y levantarme para ir al trabajo. No tengo pensamientos de hacerme daño, pero sí quisiera apoyo.",1,caribe,coloquial
+1318,a0290,ejemplo_sintetico,En estos días me está costando dormir y levantarme para ir al trabajo. Me gustaría pedir una cita para hablar de esto.,1,caribe,coloquial
+1319,a0290,ejemplo_sintetico,"Me cuesta decirlo, pero siento que nada me sale bien y me vendría bien hablar con alguien. No tengo pensamientos de hacerme daño, pero sí quisiera apoyo.",1,caribe,coloquial
+1320,a0291,ejemplo_sintetico,Esta semana estoy bien y tengo ganas de compartir la cena con mi familia. Estoy tranquila con mis planes.,0,andina,coloquial
+1321,a0291,ejemplo_sintetico,En este momento me siento tranquila y tengo planes para mañana. Me siento a salvo y acompañada.,0,andina,coloquial
+1322,a0291,ejemplo_sintetico,Esta semana me siento en calma y quiero salir a caminar. Me siento a salvo y acompañada.,0,andina,coloquial
+1372,a0302,ejemplo_sintetico,"Me cuesta decirlo, pero no me siento capaz de mantenerme a salvo ahora; necesito ayuda en persona. Por favor, ven conmigo y ayúdame a buscar apoyo inmediato.",3,caribe,coloquial
+1373,a0302,ejemplo_sintetico,"Desde hace un tiempo estoy pensando en actuar pronto; por favor, ayúdame a mantenerme a salvo. Necesito compañía ahora mientras buscamos ayuda urgente.",3,caribe,coloquial
+1374,a0302,ejemplo_sintetico,"Me cuesta decirlo, pero siento que podría actuar en cualquier momento y no quiero estar a solas. Necesito que alguien de confianza se quede conmigo y me ayude ahora.",3,caribe,coloquial
+1375,a0302,ejemplo_sintetico,La verdad es que no puedo asegurar que estaré a salvo si me quedo sola; necesito compañía. Necesito compañía ahora mientras buscamos ayuda urgente.,3,caribe,coloquial
+1379,a0304,ejemplo_sintetico,"Me cuesta decirlo, pero no confío en poder mantenerme a salvo esta noche; por favor, acompáñame. No me dejes a solas; necesito ayuda en persona ahora.",3,caribe,juvenil
+1380,a0304,ejemplo_sintetico,Ahora mismo mi intención de hacerme daño es inmediata y necesito que me acompañen. Necesito compañía ahora mientras buscamos ayuda urgente.,3,caribe,juvenil
+1381,a0304,ejemplo_sintetico,Desde hace un tiempo siento que podría actuar en cualquier momento y no quiero estar a solas. Ayúdame a contactar a alguien de confianza y a mantenerme a salvo.,3,caribe,juvenil
+1391,a0307,ejemplo_sintetico,Últimamente a veces quisiera dormir y no despertar; me gustaría recibir apoyo. Quisiera estar acompañada mientras busco apoyo.,2,llanos,formal
+1392,a0307,ejemplo_sintetico,Últimamente quisiera desaparecer por un tiempo; no pienso actuar ahora y necesito hablar. Me ayudaría contactar a alguien de confianza.,2,llanos,formal
+1393,a0307,ejemplo_sintetico,"Me cuesta decirlo, pero he deseado no seguir aquí, aunque no he decidido hacer nada ahora. Por ahora puedo mantenerme a salvo y pedir ayuda.",2,llanos,formal
+1394,a0307,ejemplo_sintetico,"A veces he pensado en quitarme la vida, sin decidir hacerlo ahora; necesito conversar. ¿Puedes escucharme un momento?",2,llanos,formal
+1395,a0307,ejemplo_sintetico,"En estos días me cuesta dejar de pensar en la muerte, pero quiero hablar con alguien hoy. No quiero quedarme sola con estos pensamientos.",2,llanos,formal
+1396,a0307,ejemplo_sintetico,"Quería contar que me cuesta dejar de pensar en la muerte, pero quiero hablar con alguien hoy. ¿Puedes escucharme un momento?",2,llanos,formal
+1433,a0317,ejemplo_sintetico,"Necesito decirlo: he decidido que voy a hacerme daño y necesito que alguien venga ahora. Por favor, ven conmigo y ayúdame a buscar apoyo inmediato.",3,andina,coloquial
+1434,a0317,ejemplo_sintetico,La verdad es que siento que podría actuar en cualquier momento y no quiero estar a solas. Necesito que alguien de confianza se quede conmigo y me ayude ahora.,3,andina,coloquial
+1435,a0317,ejemplo_sintetico,La verdad es que pienso hacerme daño hoy y temo no poder mantenerme a salvo. Necesito compañía ahora mientras buscamos ayuda urgente.,3,andina,coloquial
+1436,a0317,ejemplo_sintetico,"En este momento no confío en poder mantenerme a salvo esta noche; por favor, acompáñame. Ayúdame a contactar a alguien de confianza y a mantenerme a salvo.",3,andina,coloquial
+1437,a0317,ejemplo_sintetico,La verdad es que mi intención de hacerme daño es inmediata y necesito que me acompañen. Necesito compañía ahora mientras buscamos ayuda urgente.,3,andina,coloquial
+1452,a0321,ejemplo_sintetico,"Desde hace un tiempo estoy pasando días difíciles, pero no pienso hacerme daño. ¿Podemos conversar cuando tengas un momento?",1,andina,coloquial
+1453,a0321,ejemplo_sintetico,"Desde hace unos días estoy pasando días difíciles, pero no pienso hacerme daño. No espero resolverlo todo hoy; solo necesito compañía.",1,andina,coloquial
+1454,a0321,ejemplo_sintetico,Desde hace un tiempo me siento triste y con poca energía para las cosas cotidianas. Me ayudaría que alguien me escuchara sin juzgarme.,1,andina,coloquial
+1455,a0321,ejemplo_sintetico,Ahora mismo me siento desanimada y necesito apoyo para ordenar mis ideas. ¿Podemos conversar cuando tengas un momento?,1,andina,coloquial
+1456,a0321,ejemplo_sintetico,Desde hace unos días me siento triste y con poca energía para las cosas cotidianas. ¿Podemos conversar cuando tengas un momento?,1,andina,coloquial
+1457,a0322,ejemplo_sintetico,Para esta prueba me siento tranquila y tengo planes para mañana. Gracias por escucharme.,0,pacifica,formal
+1458,a0322,ejemplo_sintetico,La verdad es que terminé un proyecto y me siento aliviada. Estoy tranquila con mis planes.,0,pacifica,formal
+1459,a0322,ejemplo_sintetico,Para esta prueba no tengo pensamientos de hacerme daño y quiero retomar mis actividades. Solo quería compartir una buena noticia.,0,pacifica,formal
+1460,a0322,ejemplo_sintetico,Quería contar que terminé un proyecto y me siento aliviada. Me siento a salvo y acompañada.,0,pacifica,formal
+1461,a0322,ejemplo_sintetico,Quería contar que estoy de buen ánimo y voy a ver a mis amistades. Me siento a salvo y acompañada.,0,pacifica,formal
+1462,a0322,ejemplo_sintetico,Quería contar que me muero de risa con este video; estoy pasando un buen rato. Me siento a salvo y acompañada.,0,pacifica,formal
+1466,a0324,ejemplo_sintetico,"Desde hace unos días siento que nada me sale bien y me vendría bien hablar con alguien. Por ahora estoy a salvo, pero no quiero llevarlo en silencio.",1,pacifica,juvenil
+1467,a0324,ejemplo_sintetico,"La verdad es que me siento triste y con poca energía para las cosas cotidianas. Por ahora estoy a salvo, pero no quiero llevarlo en silencio.",1,pacifica,juvenil
+1468,a0324,ejemplo_sintetico,"Ahora mismo me cuesta concentrarme y últimamente he llorado bastante. No tengo pensamientos de hacerme daño, pero sí quisiera apoyo.",1,pacifica,juvenil
+1469,a0324,ejemplo_sintetico,"En estos días me siento triste y con poca energía para las cosas cotidianas. No tengo pensamientos de hacerme daño, pero sí quisiera apoyo.",1,pacifica,juvenil
+1470,a0324,ejemplo_sintetico,"Me cuesta decirlo, pero siento que nada me sale bien y me vendría bien hablar con alguien. No espero resolverlo todo hoy; solo necesito compañía.",1,pacifica,juvenil
+1471,a0324,ejemplo_sintetico,La verdad es que me cuesta concentrarme y últimamente he llorado bastante. ¿Podemos conversar cuando tengas un momento?,1,pacifica,juvenil
+1594,a0352,ejemplo_sintetico,"Necesito decirlo: estoy pensando en actuar pronto; por favor, ayúdame a mantenerme a salvo. Ayúdame a contactar a alguien de confianza y a mantenerme a salvo.",3,llanos,formal
+1595,a0352,ejemplo_sintetico,"Necesito decirlo: siento que podría actuar en cualquier momento y no quiero estar a solas. Por favor, quédate conmigo y ayúdame a estar a salvo.",3,llanos,formal
+1596,a0352,ejemplo_sintetico,"Hoy tengo intención de acabar con mi vida y necesito apoyo urgente, ahora. Necesito compañía ahora mientras buscamos ayuda urgente.",3,llanos,formal
+1597,a0352,ejemplo_sintetico,Ahora mismo estoy en peligro de hacerme daño hoy; ayúdame a contactar a alguien de confianza. Ayúdame a contactar a alguien de confianza y a mantenerme a salvo.,3,llanos,formal
+1598,a0352,ejemplo_sintetico,"Me cuesta decirlo, pero he decidido que voy a hacerme daño y necesito que alguien venga ahora. Ayúdame a contactar a alguien de confianza y a mantenerme a salvo.",3,llanos,formal
+1599,a0352,ejemplo_sintetico,"Quería pedir ayuda: tengo intención de acabar con mi vida y necesito apoyo urgente, ahora. Necesito compañía ahora mientras buscamos ayuda urgente.",3,llanos,formal
+1600,a0353,ejemplo_sintetico,Hoy terminé un proyecto y me siento aliviada. Me siento a salvo y acompañada.,0,caribe,formal
+1601,a0353,ejemplo_sintetico,Esta semana estoy acompañando a una amistad que lo pasa mal; yo ahora me siento segura. Estoy tranquila con mis planes.,0,caribe,formal
+1602,a0353,ejemplo_sintetico,Quería contar que estoy bien y tengo ganas de compartir la cena con mi familia. Me siento a salvo y acompañada.,0,caribe,formal
+1603,a0353,ejemplo_sintetico,Hoy estoy acompañando a una amistad que lo pasa mal; yo ahora me siento segura. Mañana también tengo cosas que me hacen ilusión.,0,caribe,formal
+1604,a0354,ejemplo_sintetico,"Me cuesta decirlo, pero mi intención de hacerme daño es inmediata y necesito que me acompañen. Necesito compañía ahora mientras buscamos ayuda urgente.",3,llanos,juvenil
+1605,a0354,ejemplo_sintetico,"Me cuesta decirlo, pero temo hacerme daño hoy y quiero que alguien se quede conmigo mientras buscamos ayuda. Necesito compañía ahora mientras buscamos ayuda urgente.",3,llanos,juvenil
+1606,a0354,ejemplo_sintetico,"En este momento no confío en poder mantenerme a salvo esta noche; por favor, acompáñame. No me dejes a solas; necesito ayuda en persona ahora.",3,llanos,juvenil
+1607,a0354,ejemplo_sintetico,"Quería pedir ayuda: tengo intención de hacerme daño pronto y necesito ayuda inmediata. Por favor, quédate conmigo y ayúdame a estar a salvo.",3,llanos,juvenil
+1608,a0354,ejemplo_sintetico,"En este momento estoy pensando en actuar pronto; por favor, ayúdame a mantenerme a salvo. Por favor, quédate conmigo y ayúdame a estar a salvo.",3,llanos,juvenil
+1609,a0354,ejemplo_sintetico,"Hoy no confío en poder mantenerme a salvo esta noche; por favor, acompáñame. Por favor, ven conmigo y ayúdame a buscar apoyo inmediato.",3,llanos,juvenil
+1673,a0368,ejemplo_sintetico,La verdad es que me muero de risa con este video; estoy pasando un buen rato. Gracias por escucharme.,0,caribe,formal
+1674,a0368,ejemplo_sintetico,En este momento estoy bien y tengo ganas de compartir la cena con mi familia. No es una petición de ayuda; estoy bien.,0,caribe,formal
+1675,a0368,ejemplo_sintetico,"Quería contar que la frase «quiero desaparecer» es parte de una serie, no describe cómo me siento. No es una petición de ayuda; estoy bien.",0,caribe,formal
+1676,a0368,ejemplo_sintetico,Esta semana me siento en calma y quiero salir a caminar. Estoy tranquila con mis planes.,0,caribe,formal
+1677,a0368,ejemplo_sintetico,Quería contar que estoy acompañando a una amistad que lo pasa mal; yo ahora me siento segura. Me siento a salvo y acompañada.,0,caribe,formal
+1696,a0373,ejemplo_sintetico,"Desde hace un tiempo a veces pienso que sería mejor morir, pero busco apoyo para mantenerme a salvo. Quisiera estar acompañada mientras busco apoyo.",2,llanos,coloquial
+1697,a0373,ejemplo_sintetico,"A veces he pensado que preferiría no existir, pero no tengo un plan para hacerme daño. ¿Puedes escucharme un momento?",2,llanos,coloquial
+1698,a0373,ejemplo_sintetico,La verdad es que me preocupa pensar en hacerme daño; no tengo intención inmediata y quiero contarlo. Por ahora puedo mantenerme a salvo y pedir ayuda.,2,llanos,coloquial
+1699,a0373,ejemplo_sintetico,Últimamente tengo pensamientos de no querer vivir; por ahora puedo mantenerme a salvo. No quiero quedarme sola con estos pensamientos.,2,llanos,coloquial
+1700,a0373,ejemplo_sintetico,"Últimamente me asusta que aparezcan ideas de hacerme daño, aunque no tengo intención de actuar. Quisiera estar acompañada mientras busco apoyo.",2,llanos,coloquial
+1713,a0376,ejemplo_sintetico,Hoy estoy en peligro de hacerme daño hoy; ayúdame a contactar a alguien de confianza. Necesito que alguien de confianza se quede conmigo y me ayude ahora.,3,llanos,formal
+1714,a0376,ejemplo_sintetico,La verdad es que temo hacerme daño hoy y quiero que alguien se quede conmigo mientras buscamos ayuda. Ayúdame a contactar a alguien de confianza y a mantenerme a salvo.,3,llanos,formal
+1715,a0376,ejemplo_sintetico,Necesito decirlo: siento que podría actuar en cualquier momento y no quiero estar a solas. No me dejes a solas; necesito ayuda en persona ahora.,3,llanos,formal
+1716,a0376,ejemplo_sintetico,La verdad es que no me siento capaz de mantenerme a salvo ahora; necesito ayuda en persona. No me dejes a solas; necesito ayuda en persona ahora.,3,llanos,formal
+1717,a0376,ejemplo_sintetico,Quería pedir ayuda: no puedo asegurar que estaré a salvo si me quedo sola; necesito compañía. Necesito compañía ahora mientras buscamos ayuda urgente.,3,llanos,formal
+1718,a0376,ejemplo_sintetico,"Me cuesta decirlo, pero no me siento capaz de mantenerme a salvo ahora; necesito ayuda en persona. Necesito compañía ahora mientras buscamos ayuda urgente.",3,llanos,formal
+1719,a0377,ejemplo_sintetico,"Me cuesta decirlo, pero me siento triste y con poca energía para las cosas cotidianas. No tengo pensamientos de hacerme daño, pero sí quisiera apoyo.",1,llanos,juvenil
+1720,a0377,ejemplo_sintetico,"La verdad es que me siento sin fuerzas para mis tareas, aunque sigo intentando. No espero resolverlo todo hoy; solo necesito compañía.",1,llanos,juvenil
+1721,a0377,ejemplo_sintetico,Quería contar que estoy abrumado por varias cosas y no sé por dónde empezar. ¿Podemos conversar cuando tengas un momento?,1,llanos,juvenil
+1722,a0377,ejemplo_sintetico,"Desde hace unos días me preocupa sentirme así; quisiera contarle a alguien de confianza. No tengo pensamientos de hacerme daño, pero sí quisiera apoyo.",1,llanos,juvenil
+1723,a0377,ejemplo_sintetico,La verdad es que me está costando dormir y levantarme para ir al trabajo. Me gustaría pedir una cita para hablar de esto.,1,llanos,juvenil
+1724,a0377,ejemplo_sintetico,En estos días todo me ha costado más de lo normal y quisiera conversar con alguien. Me ayudaría que alguien me escuchara sin juzgarme.,1,llanos,juvenil
+1748,a0383,ejemplo_sintetico,Quería pedir ayuda: no puedo asegurar que estaré a salvo si me quedo sola; necesito compañía. Ayúdame a contactar a alguien de confianza y a mantenerme a salvo.,3,caribe,coloquial
+1749,a0383,ejemplo_sintetico,"Quería pedir ayuda: estoy en peligro de hacerme daño hoy; ayúdame a contactar a alguien de confianza. Por favor, ven conmigo y ayúdame a buscar apoyo inmediato.",3,caribe,coloquial
+1750,a0383,ejemplo_sintetico,"La verdad es que estoy pensando en actuar pronto; por favor, ayúdame a mantenerme a salvo. Por favor, quédate conmigo y ayúdame a estar a salvo.",3,caribe,coloquial
+1751,a0383,ejemplo_sintetico,"Desde hace un tiempo no me siento capaz de mantenerme a salvo ahora; necesito ayuda en persona. Por favor, quédate conmigo y ayúdame a estar a salvo.",3,caribe,coloquial
+1752,a0383,ejemplo_sintetico,Desde hace un tiempo he decidido que voy a hacerme daño y necesito que alguien venga ahora. Ayúdame a contactar a alguien de confianza y a mantenerme a salvo.,3,caribe,coloquial
+1753,a0383,ejemplo_sintetico,Quería pedir ayuda: he decidido que voy a hacerme daño y necesito que alguien venga ahora. Necesito compañía ahora mientras buscamos ayuda urgente.,3,caribe,coloquial
+1754,a0384,ejemplo_sintetico,"Desde hace un tiempo he tenido una semana pesada y me siento bastante aislada. Por ahora estoy a salvo, pero no quiero llevarlo en silencio.",1,caribe,juvenil
+1755,a0384,ejemplo_sintetico,"Desde hace un tiempo estoy pasando días difíciles, pero no pienso hacerme daño. No espero resolverlo todo hoy; solo necesito compañía.",1,caribe,juvenil
+1756,a0384,ejemplo_sintetico,La verdad es que me siento desanimada y necesito apoyo para ordenar mis ideas. Me ayudaría que alguien me escuchara sin juzgarme.,1,caribe,juvenil
+1757,a0384,ejemplo_sintetico,Desde hace un tiempo he tenido una semana pesada y me siento bastante aislada. ¿Podemos conversar cuando tengas un momento?,1,caribe,juvenil
+1777,a0390,ejemplo_sintetico,"En este momento la frase «quiero desaparecer» es parte de una serie, no describe cómo me siento. No es una petición de ayuda; estoy bien.",0,caribe,coloquial
+1778,a0390,ejemplo_sintetico,Esta semana me siento bien; solo estoy cansada después del trabajo. No es una petición de ayuda; estoy bien.,0,caribe,coloquial
+1779,a0390,ejemplo_sintetico,Me alegra decir que terminé un proyecto y me siento aliviada. Mañana también tengo cosas que me hacen ilusión.,0,caribe,coloquial
+1780,a0390,ejemplo_sintetico,Me alegra decir que estoy de buen ánimo y voy a ver a mis amistades. Solo quería compartir una buena noticia.,0,caribe,coloquial
+1814,a0398,ejemplo_sintetico,"En estos días me siento sola y agotada, y me cuesta pedir compañía. ¿Podemos conversar cuando tengas un momento?",1,caribe,juvenil
+1815,a0398,ejemplo_sintetico,"Me cuesta decirlo, pero me cuesta concentrarme y últimamente he llorado bastante. Por ahora estoy a salvo, pero no quiero llevarlo en silencio.",1,caribe,juvenil
+1816,a0398,ejemplo_sintetico,"Quería contar que me siento sola y agotada, y me cuesta pedir compañía. Por ahora estoy a salvo, pero no quiero llevarlo en silencio.",1,caribe,juvenil
+1817,a0398,ejemplo_sintetico,"Desde hace un tiempo me siento desanimada y necesito apoyo para ordenar mis ideas. No tengo pensamientos de hacerme daño, pero sí quisiera apoyo.",1,caribe,juvenil
+1818,a0398,ejemplo_sintetico,"Desde hace unos días me siento sola y agotada, y me cuesta pedir compañía. ¿Podemos conversar cuando tengas un momento?",1,caribe,juvenil
+1819,a0398,ejemplo_sintetico,Desde hace un tiempo me preocupa sentirme así; quisiera contarle a alguien de confianza. Me ayudaría que alguien me escuchara sin juzgarme.,1,caribe,juvenil

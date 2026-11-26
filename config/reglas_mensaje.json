@@ -1,12 +1,25 @@
 {
-  "_nota": "Quién lo completa: asesor clínico (psicólogo/psiquiatra). Define qué NO puede decir el modelo redactor.",
+  "_nota": "EJEMPLO FICTICIO de límites conservadores. No sustituye la revisión de un profesional clínico.",
+  "_solo_demostracion": true,
   "longitud_min_caracteres": 60,
-  "longitud_max_caracteres": "[COMPLETAR: máximo de caracteres de un mensaje, ej. un número entre 300 y 1000]",
+  "longitud_max_caracteres": 800,
   "frases_prohibidas": [
-    "[COMPLETAR: frases que el mensaje nunca debe contener, definidas con el asesor clínico. Una por entrada]"
+    "sé exactamente cómo te sientes",
+    "todo va a estar bien",
+    "no es para tanto",
+    "deberías sentirte agradecido",
+    "prometo guardar esto en secreto",
+    "no le cuentes a nadie",
+    "te lo estás inventando",
+    "es solo una fase"
   ],
   "terminos_diagnosticos_prohibidos": [
-    "[COMPLETAR: términos diagnósticos o clínicos que el mensaje no debe usar. Una por entrada]"
+    "depresión",
+    "trastorno bipolar",
+    "esquizofrenia",
+    "trastorno límite de la personalidad",
+    "diagnóstico",
+    "diagnosticar"
   ],
   "elementos_obligatorios": {
     "prioritario": ["{{RUTAS}}"],
